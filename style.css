@@ -189,7 +189,7 @@ a {
   font-weight: 800;
   margin-bottom: 0.5rem;
   text-align: center;
-  letter-spacing: -0.5px;
+  letter-spacing: 1px;
 }
 
 .section-subtitle {
@@ -198,7 +198,7 @@ a {
   margin-bottom: 3rem;
 }
 
-/* Portfolio Tabs & Grid */
+/* Portfolio Showcase Tabs & Grid */
 .category-tabs {
   display: flex;
   justify-content: center;
@@ -237,7 +237,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 16px;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.4s ease, border-color 0.4s ease, opacity 0.4s ease;
 }
 
 .portfolio-card.hide {
@@ -285,11 +285,11 @@ a {
   font-size: 0.9rem;
 }
 
-/* About Section Grid */
+/* About Section 2-Column Layout */
 .about-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: 3rem;
+  gap: 3.5rem;
   align-items: center;
 }
 
@@ -300,13 +300,16 @@ a {
 
 .about-text p {
   color: #94a3b8;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .skills-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 1.5rem;
 }
 
 .skill-tag {
@@ -318,27 +321,50 @@ a {
   color: #cbd5e1;
 }
 
-.stats-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.skill-tag.highlight-tag {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.5);
+  color: #c084fc;
+  font-weight: 600;
 }
 
-.stat-item h4 {
-  font-size: 1.2rem;
-  color: #a855f7;
+/* About Image Frame */
+.about-image-wrapper {
+  position: relative;
+  width: 100%;
 }
 
-.stat-item p {
-  color: #64748b;
-  font-size: 0.9rem;
+.image-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  aspect-ratio: 4 / 5;
 }
 
-/* Contact Section & Horizontal Social Icons */
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.image-card:hover .profile-img {
+  transform: scale(1.04);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 60%, rgba(11, 13, 20, 0.8) 100%);
+}
+
+/* Contact Section & Social Icons */
 .contact-desc {
   color: #94a3b8;
   max-width: 600px;
@@ -386,6 +412,36 @@ footer {
 
 .text-center {
   text-align: center;
+}
+
+/* ===================================================
+   SCROLL REVEAL & LINEAR WIPE ANIMATIONS
+   =================================================== */
+
+/* Standard Scroll Fade Up */
+.reveal-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-scroll.active-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Linear Wipe Reveal (Clip-Path reveal left to right) */
+.reveal-wipe {
+  opacity: 0;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(20px);
+}
+
+.reveal-wipe.active-reveal {
+  opacity: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateY(0);
 }
 
 /* Mobile Responsiveness */

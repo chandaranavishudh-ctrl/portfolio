@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KULVERSE | 3D Portfolio & Digital Art</title>
+  <title>Vishudh Chandarana | 3D Artist Portfolio</title>
   <link rel="stylesheet" href="style.css">
   <!-- FontAwesome for Social Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -16,14 +16,13 @@
 
   <!-- Navigation Bar -->
   <header class="navbar">
-    <div class="logo">KULVERSE<span class="dot">.</span></div>
+    <div class="logo">VISHUDH<span class="dot">.</span></div>
     <nav>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#portfolio">Work</a></li>
-        <li><a href="#links">Links</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" class="nav-btn active" data-target="home">Home</a></li>
+        <li><a href="#portfolio" class="nav-btn" data-target="portfolio">Portfolio</a></li>
+        <li><a href="#contact" class="nav-btn" data-target="contact">Contact</a></li>
+        <li><a href="#about" class="nav-btn" data-target="about">About</a></li>
       </ul>
     </nav>
     <div class="hamburger" id="hamburger">
@@ -31,141 +30,93 @@
     </div>
   </header>
 
-  <!-- Hero Section with 3D Canvas Background -->
-  <section id="home" class="hero-section">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-content">
-      <div class="badge">3D Artist & Digital Creator</div>
-      <h1>Crafting Digital Dimensions & 3D Worlds</h1>
-      <p>Specializing in 3D modeling, surreal environments, asset creation, and interactive visual design.</p>
-      <div class="hero-btns">
-        <a href="#portfolio" class="btn btn-primary">Explore Work <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#links" class="btn btn-secondary">Quick Links</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <h3>Hello, I'm <span class="highlight">Kulverse</span></h3>
-          <p>I am a passionate 3D artist exploring the boundaries between digital aesthetics, futuristic landscapes, and character design. I transform creative concepts into high-quality 3D renders, game assets, and visual art.</p>
-          
-          <div class="skills-list">
-            <span class="skill-tag">Blender</span>
-            <span class="skill-tag">3D Modeling</span>
-            <span class="skill-tag">Texturing & Shading</span>
-            <span class="skill-tag">Environment Design</span>
-            <span class="skill-tag">ZBrush</span>
-            <span class="skill-tag">Lighting & Rendering</span>
-          </div>
-        </div>
-        <div class="stats-card">
-          <div class="stat-item">
-            <h4>3D Art</h4>
-            <p>Environment & Hard Surface</p>
-          </div>
-          <div class="stat-item">
-            <h4>Workflow</h4>
-            <p>Real-time & High-Poly Renders</p>
-          </div>
-          <div class="stat-item">
-            <h4>Focus</h4>
-            <p>Concept Art & Digital Assets</p>
+  <!-- Page Containers (Single Page Navigation) -->
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="page-section active">
+      <div class="hero-wrapper">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+          <div class="badge">3D Artist & Digital Creator</div>
+          <h1>Crafting Digital Dimensions & 3D Worlds</h1>
+          <p>Specializing in 3D modeling, surreal environments, asset creation, and automotive visual design.</p>
+          <div class="hero-btns">
+            <a href="#portfolio" class="btn btn-primary nav-btn" data-target="portfolio">Explore Portfolio <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-secondary nav-btn" data-target="contact">Let's Connect</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Portfolio Section -->
-  <section id="portfolio" class="section dark-bg">
-    <div class="container">
-      <h2 class="section-title">Featured Works</h2>
-      
-      <!-- Portfolio Grid -->
-      <div class="portfolio-grid">
-        <!-- Item 1 -->
-        <div class="portfolio-card">
-          <div class="card-img placeholder-1">
-            <div class="card-tag">3D Environment</div>
-          </div>
-          <div class="card-info">
-            <h3>Cyberpunk Alleyway</h3>
-            <p>Detailed sci-fi city scene created with volumetric lighting and custom PBR materials.</p>
-          </div>
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="page-section">
+      <div class="container main-content">
+        <h2 class="section-title">Showcase</h2>
+        <p class="section-subtitle">Select a category to view specialized 3D work & renders</p>
+        
+        <!-- Category Filter Cards -->
+        <div class="category-tabs">
+          <button class="cat-btn active" data-filter="all">All Works</button>
+          <button class="cat-btn" data-filter="environment">3D Environment</button>
+          <button class="cat-btn" data-filter="assets">Prop & Asset</button>
+          <button class="cat-btn" data-filter="automotive">Automotive & Vehicles</button>
         </div>
 
-        <!-- Item 2 -->
-        <div class="portfolio-card">
-          <div class="card-img placeholder-2">
-            <div class="card-tag">Character Design</div>
+        <!-- Portfolio Items Grid -->
+        <div class="portfolio-grid">
+          <!-- Environment Item -->
+          <div class="portfolio-card" data-category="environment">
+            <div class="card-img env-bg">
+              <span class="card-tag">3D Environment</span>
+            </div>
+            <div class="card-info">
+              <h3>Sci-Fi Environment</h3>
+              <p>Atmospheric environment lighting, volumetric shaders, and modular assets built in Blender.</p>
+            </div>
           </div>
-          <div class="card-info">
-            <h3>Futuristic Mech Suit</h3>
-            <p>Hard-surface 3D model optimized for real-time rendering and game engines.</p>
-          </div>
-        </div>
 
-        <!-- Item 3 -->
-        <div class="portfolio-card">
-          <div class="card-img placeholder-3">
-            <div class="card-tag">Abstract 3D</div>
+          <!-- Prop & Asset Item -->
+          <div class="portfolio-card" data-category="assets">
+            <div class="card-img asset-bg">
+              <span class="card-tag">Prop & Asset</span>
+            </div>
+            <div class="card-info">
+              <h3>Hard Surface Asset</h3>
+              <p>High-detail prop modeling, PBR texturing, and game-ready asset topology.</p>
+            </div>
           </div>
-          <div class="card-info">
-            <h3>Crystal Resonance</h3>
-            <p>Surreal geometric composition studying procedural glass shaders and light refraction.</p>
+
+          <!-- Automotive Item -->
+          <div class="portfolio-card" data-category="automotive">
+            <div class="card-img auto-bg">
+              <span class="card-tag">Automotive</span>
+            </div>
+            <div class="card-info">
+              <h3>Vehicle & Ship Model</h3>
+              <p>Realistic 3D car concept renders, studio lighting setups, and metallic surface shaders.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Quick Links Section (Linktree Style Integration) -->
-  <section id="links" class="section">
-    <div class="container linktree-container">
-      <h2 class="section-title">Connect & Socials</h2>
-      <p class="section-subtitle">Find my portfolio across all major creative platforms</p>
-
-      <div class="link-buttons">
-        <a href="https://artstation.com" target="_blank" class="link-btn">
-          <i class="fa-brands fa-artstation"></i> ArtStation Portfolio
-        </a>
-        <a href="https://sketchfab.com" target="_blank" class="link-btn">
-          <i class="fa-solid fa-cube"></i> Interactive 3D on Sketchfab
-        </a>
-        <a href="https://instagram.com" target="_blank" class="link-btn">
-          <i class="fa-brands fa-instagram"></i> Instagram Renders
-        </a>
-        <a href="https://youtube.com" target="_blank" class="link-btn">
-          <i class="fa-brands fa-youtube"></i> Speedart & Tutorials
-        </a>
-        <a href="https://behance.net" target="_blank" class="link-btn">
-          <i class="fa-brands fa-behance"></i> Behance Projects
-        </a>
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="page-section">
+      <div class="container main-content text-center">
+        <div class="contact-card-box">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="contact-desc">Available for freelance 3D work, asset modeling, and creative project collaborations.</p>
+          <a href="mailto:chandaranavishudh@gmail.com" class="btn btn-primary btn-large">
+            <i class="fa-solid fa-paper-plane"></i> Direct Email
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section dark-bg">
-    <div class="container text-center">
-      <h2 class="section-title">Let's Work Together</h2>
-      <p class="contact-desc">Available for freelance projects, 3D asset creation, and creative collaborations.</p>
-      <a href="mailto:your-email@example.com" class="btn btn-primary btn-large">
-        <i class="fa-solid fa-envelope"></i> Send an Email
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 KULVERSE. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+    <!-- ABOUT SECTION -->
+    <section id="about" class="page-section">
+      <div class="container main-content">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>Hello

@@ -1,4 +1,8 @@
-/* Reset & Base Styles */
+/* Smooth Scroll & Reset */
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,9 +15,6 @@ body {
   color: #e2e8f0;
   line-height: 1.6;
   overflow-x: hidden;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 a {
@@ -22,7 +23,6 @@ a {
   transition: all 0.3s ease;
 }
 
-/* Typography & Colors */
 .highlight {
   color: #a855f7;
 }
@@ -31,27 +31,7 @@ a {
   color: #6366f1;
 }
 
-/* Page Section Navigation Logic */
-main {
-  flex: 1;
-  padding-top: 80px;
-}
-
-.page-section {
-  display: none;
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.page-section.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Navigation Bar */
+/* Fixed Navigation Bar */
 .navbar {
   position: fixed;
   top: 0;
@@ -83,11 +63,9 @@ main {
   font-weight: 600;
   font-size: 0.95rem;
   color: #94a3b8;
-  cursor: pointer;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
+.nav-links a:hover {
   color: #a855f7;
 }
 
@@ -98,11 +76,10 @@ main {
   color: #fff;
 }
 
-/* Hero Section (Home) */
-.hero-wrapper {
+/* Hero Section with 3D Canvas */
+.hero-section {
   position: relative;
-  height: calc(100vh - 80px);
-  min-height: 550px;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,6 +94,7 @@ main {
   width: 100%;
   height: 100%;
   z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
@@ -191,22 +169,25 @@ main {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.btn-large {
-  padding: 16px 36px;
-  font-size: 1.1rem;
+/* Sections */
+.section {
+  padding: 6rem 8%;
+  scroll-margin-top: 60px;
 }
 
-/* Sections & Layout */
+.dark-bg {
+  background-color: #08090e;
+}
+
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 4rem 1.5rem;
 }
 
 .section-title {
   font-size: 2.2rem;
   font-weight: 800;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.5rem;
   text-align: center;
   letter-spacing: -0.5px;
 }
@@ -214,7 +195,7 @@ main {
 .section-subtitle {
   text-align: center;
   color: #94a3b8;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 /* Portfolio Tabs & Grid */
@@ -259,6 +240,10 @@ main {
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
+.portfolio-card.hide {
+  display: none;
+}
+
 .portfolio-card:hover {
   transform: translateY(-6px);
   border-color: rgba(168, 85, 247, 0.4);
@@ -300,22 +285,7 @@ main {
   font-size: 0.9rem;
 }
 
-/* Contact & About Section Details */
-.contact-card-box {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 4rem 2rem;
-  border-radius: 24px;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.contact-desc {
-  color: #94a3b8;
-  margin-bottom: 2rem;
-  font-size: 1.05rem;
-}
-
+/* About Section Grid */
 .about-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -368,46 +338,32 @@ main {
   font-size: 0.9rem;
 }
 
-/* Global Footer & Horizontal Connect Links */
-.global-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 4rem 1.5rem 2.5rem;
-  background: #08090e;
-  margin-top: auto;
-}
-
-.connect-title {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
-
-.connect-sub {
+/* Contact Section & Horizontal Social Icons */
+.contact-desc {
   color: #94a3b8;
   max-width: 600px;
-  margin: 0 auto 2rem;
-  font-size: 0.95rem;
+  margin: 0 auto 2.5rem;
+  font-size: 1.05rem;
 }
 
-/* Horizontal Circular Social Buttons */
 .social-icon-row {
   display: flex;
   justify-content: center;
-  gap: 1.2rem;
-  margin-bottom: 3rem;
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
 
 .social-circle-btn {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #e2e8f0;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -419,9 +375,34 @@ main {
   box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3);
 }
 
-.copyright {
-  color: #475569;
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background-color: #08090e;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #64748b;
   font-size: 0.85rem;
 }
 
-.
+.text-center {
+  text-align: center;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}

@@ -416,4 +416,346 @@
           </p>
           <p class="reveal">
             Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for
-            games and cinematics, my focus is always on spatial
+            games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism.
+            I am constantly pushing creative boundaries to bring surreal concepts into detailed 3D dimensions.
+          </p>
+          <div class="skills reveal">
+            <span>Autodesk Maya</span>
+            <span>Blender</span>
+            <span>3D Environments</span>
+            <span>Hard Surface Props</span>
+            <span>Automotive Modeling</span>
+            <span>PBR Texturing</span>
+            <span>Lighting &amp; Rendering</span>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          VISHUDH<br />CHANDARANA
+          <img src="images/profile.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+      <p class="section-sub reveal">
+        Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.
+      </p>
+      <a class="big-mail reveal" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a>
+      <div class="socials reveal">
+        <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">ArtStation</a>
+        <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
+
+  <!-- FULL-SCREEN PROJECT BREAKDOWN VIEW -->
+  <div id="project"></div>
+
+  <!-- ============ 3D LIBRARY (Three.js) ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* ---------- 3D BACKGROUND ---------- */
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 8;
+
+    // Main wireframe shape
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.6, 0.45, 160, 20),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.35 })
+    );
+    knot.position.set(3, 0, 0);
+    scene.add(knot);
+
+    // Secondary shape
+    const ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.9, 1),
+      new THREE.MeshBasicMaterial({ color: 0x8a5cff, wireframe: true, transparent: true, opacity: 0.5 })
+    );
+    ico.position.set(-4, -2, -2);
+    scene.add(ico);
+
+    // Particles
+    const count = 900;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 30;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, transparent: true, opacity: 0.7 })
+    );
+    scene.add(particles);
+
+    // Mouse parallax
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.0004;
+      knot.rotation.x = t;
+      knot.rotation.y = t * 1.3;
+      ico.rotation.x = -t * 1.5;
+      ico.rotation.y = t;
+      particles.rotation.y = t * 0.15;
+
+      // smooth camera follow mouse + scroll
+      camera.position.x += (mx * 0.8 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+      const scrollY = window.scrollY / 1000;
+      knot.position.y = -scrollY * 1.5;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ---------- MOBILE MENU ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open'))
+    );
+
+    /* ---------- ACTIVE LINK ON SCROLL ---------- */
+    const sections = document.querySelectorAll('section');
+    const links = document.querySelectorAll('nav a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => spy.observe(s));
+
+    /* ---------- PROJECTS DATA & POST BREAKDOWN SYSTEM ---------- */
+    const PROJECTS = [
+      {
+        id: "sci-fi-environment",
+        cat: "3D Environment",
+        title: "Sci-Fi Environment",
+        cover: "images/project1.jpg",
+        color: "linear-gradient(135deg,#0a2a4a,#00a8c6)",
+        intro: "A moody futuristic corridor built around spatial lighting, scale and atmospheric depth in Autodesk Maya.",
+        facts: { Software: "Maya, Blender", Render: "Arnold / Cycles", Duration: "3 weeks", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project1.jpg", video: "", text: "This is the hero shot. Explaining spatial lighting, atmosphere, and volumetric fog composition.\n\nCrafted with photorealistic PBR shading and modular hard-surface assets." },
+          { type: "wire", layout: "split", title: "Wireframe & Ambient Occlusion", img: "", video: "", text: "Clean quad mesh flow and polycount distribution. Optimized geometry constructed in Autodesk Maya." },
+          { type: "ref", layout: "rev", title: "Reference & Inspiration", img: "", video: "", text: "Industrial concept art reference and spatial architecture studies." },
+          { type: "anim", layout: "full", title: "Camera Animation", img: "", video: "", text: "Smooth cinematic camera movement highlighting scene depth and volumetric lighting." },
+          { type: "breakdown", layout: "split", title: "Breakdown", img: "", video: "", text: "Step-by-step production pipeline: blockout, Maya asset modeling, PBR texturing, lighting, and compositing." }
+        ]
+      },
+      {
+        id: "hard-surface-prop",
+        cat: "Prop & Asset",
+        title: "Hard Surface Prop",
+        cover: "images/project2.jpg",
+        color: "linear-gradient(135deg,#2a0a4a,#8a5cff)",
+        intro: "A detailed hard-surface hero prop modeled with clean topology and game-ready PBR texturing passes.",
+        facts: { Software: "Maya, Substance Painter", Polycount: "38k tris", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project2.jpg", video: "", text: "High-detail hero prop detailing paneling, mechanical joints, and industrial surface wear." },
+          { type: "wire", layout: "split", title: "Wireframe", img: "", video: "", text: "Clean bevel topology, edge loop preservation, and baking optimization." },
+          { type: "breakdown", layout: "rev", title: "Breakdown", img: "", video: "", text: "High-poly sculpt, low-poly retopology, normal baking, and texturing stages." }
+        ]
+      },
+      {
+        id: "vehicle-concept-model",
+        cat: "Automotive",
+        title: "Vehicle & Concept Model",
+        cover: "images/project3.jpg",
+        color: "linear-gradient(135deg,#4a0a2a,#ff4d8d)",
+        intro: "A concept supercar focused on aerodynamic surface curvature quality, reflections, and studio lighting.",
+        facts: { Software: "Maya, KeyShot", Render: "Arnold", Duration: "4 weeks", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project3.jpg", video: "", text: "Hero automotive angle demonstrating multi-layer metallic shaders and realistic glass refractions." },
+          { type: "ref", layout: "split", title: "Reference", img: "", video: "", text: "Aerodynamic body blueprints and luxury sports car concept references." },
+          { type: "wire", layout: "rev", title: "Wireframe", img: "", video: "", text: "Surface flow curvature and precise panel gap topology modeled in Autodesk Maya." },
+          { type: "anim", layout: "full", title: "Turntable", img: "", video: "", text: "360° studio lighting turntable showcasing metallic paint reflections." }
+        ]
+      },
+      {
+        id: "surreal-environment",
+        cat: "3D Environment",
+        title: "Surreal Environment",
+        cover: "images/project4.jpg",
+        color: "linear-gradient(135deg,#0a4a2a,#1dd1a1)",
+        intro: "A dreamlike world where surreal landscape composition meets realistic spatial lighting.",
+        facts: { Software: "Blender, Maya", Render: "Cycles", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project4.jpg", video: "", text: "Exploring atmospheric contrast, light refraction, and surreal spatial aesthetics." },
+          { type: "breakdown", layout: "split", title: "Breakdown", img: "", video: "", text: "Environment assembly from modular assets to final composition." }
+        ]
+      },
+      {
+        id: "game-ready-asset",
+        cat: "Prop & Asset",
+        title: "Game-Ready Asset",
+        cover: "images/project5.jpg",
+        color: "linear-gradient(135deg,#4a2a0a,#ff9f43)",
+        intro: "An optimized asset prepared for real-time engines featuring low-poly Maya retopology.",
+        facts: { Software: "Maya, Substance", Engine: "Marmoset Toolbag", Duration: "1 week", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project5.jpg", video: "", text: "Real-time Marmoset toolbag render showing PBR material roughness and normal details." },
+          { type: "wire", layout: "split", title: "Wireframe & UVs", img: "", video: "", text: "Optimized UV unwrap layout and texel density distribution." }
+        ]
+      },
+      {
+        id: "studio-car-render",
+        cat: "Automotive",
+        title: "Studio Car Render",
+        cover: "images/project6.jpg",
+        color: "linear-gradient(135deg,#1a1a4a,#54a0ff)",
+        intro: "High-precision vehicle studio composition with metallic paint reflection testing.",
+        facts: { Software: "Autodesk Maya", Render: "Arnold", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          { type: "render", layout: "full", title: "Final Render", img: "images/project6.jpg", video: "", text: "High-precision vehicle studio composition with metallic paint reflection testing." },
+          { type: "wire", layout: "split", title: "Wireframe Pass", img: "", video: "", text: "Demonstrating quad surface flow and mesh resolution." }
+        ]
+      }
+    ];
+
+    const LABELS = { render: "Final Render", wire: "Wireframe / AO", ref: "Reference", anim: "Camera Animation", breakdown: "Breakdown Video" };
+    const grid = document.getElementById('workGrid');
+    const filtersEl = document.getElementById('filters');
+    const projectEl = document.getElementById('project');
+    const categories = ["All Works", ...new Set(PROJECTS.map(p => p.cat))];
+    let currentFilter = "All Works";
+
+    function drawFilters() {
+      filtersEl.innerHTML = categories.map(c => `
+        <button class="filter-btn ${c === currentFilter ? "active" : ""}" data-c="${c}">${c}</button>
+      `).join("");
+
+      filtersEl.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          currentFilter = b.dataset.c;
+          drawFilters();
+          drawCards();
+        };
+      });
+    }
+
+    function drawCards() {
+      const list = PROJECTS.filter(p => currentFilter === "All Works" || p.cat === currentFilter);
+      grid.innerHTML = list.map((p, i) => `
+        <div class="work-card reveal show" data-id="${p.id}" style="--g:${p.color}">
+          <img src="${p.cover}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+          <div class="play">▶</div>
+          <div class="overlay">
+            <small>${p.cat}</small>
+            <h3>${p.title}</h3>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll(".work-card").forEach(c => {
+        c.onclick = () => { location.hash = c.dataset.id; };
+      });
+    }
+
+    function mediaHTML(b, p) {
+      if (b.video) return `<video controls playsinline preload="metadata" src="${b.video}"></video>`;
+      if (b.img) return `<img src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.remove(); this.parentNode.innerHTML='<div class=\\'ph ${b.type === 'wire' ? 'wire' : ''}\\' style=\\'background-image:${p.color}\\'><span>${LABELS[b.type]} · Pass</span></div>'" />`;
+      return `<div class="ph ${b.type === "wire" ? "wire" : ""}" style="background-image:${p.color}"><span>${LABELS[b.type]} · Pass</span></div>`;
+    }
+
+    function openProject(id) {
+      const i = PROJECTS.findIndex(p => p.id === id);
+      if (i < 0) return closeProject();
+      const p = PROJECTS[i];
+      const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
+      const next = PROJECTS[(i + 1) % PROJECTS.length];
+
+      const blocksHTML = p.blocks.map(b => {
+        const text = `<div class="tx"><div class="lbl">${LABELS[b.type]}</div><h2>${b.title}</h2>${b.text.split("\n\n").map(t => `<p>${t}</p>`).join("")}</div>`;
+        const m = `<div class="media">${mediaHTML(b, p)}</div>`;
+        const lay = b.layout || "full";
+        return `<div class="blk ${lay === "full" ? "full" : "split " + (lay === "rev" ? "rev" : "")}">${m}${text}</div>`;
+      }).join("");
+
+      projectEl.innerHTML = `
+        <div class="ptop">
+          <button class="back-btn" id="backBtn">← Back to Showcase</button>
+          <span class="logo">VISHUDH<span>.</span></span>
+        </div>
+        <div class="pwrap">
+          <div class="phero">
+            <small>${p.cat}</small>
+            <h1>${p.title}</h1>
+            <p>${p.intro}</p>
+            <div class="facts">${Object.entries(p.facts).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+          </div>
+          ${blocksHTML}
+          <div class="pnav">
+            <button data-id="${prev.id}"><small>← Previous</small>${prev.title}</button>
+            <button data-id="${next.id}"><small>Next →</small>${next.title}</button>
+          </div>
+        </div>
+      `;
+
+      projectEl.classList.add("open");
+      projectEl.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+
+      document.getElementById("backBtn").onclick = () => closeProject();
+      projectEl.querySelectorAll(".pnav button").forEach(b => {
+        b.onclick = () => { location.hash = b.dataset.id; };
+      });
+      document.title = p.title + " | Vishudh Chandarana";
+    }
+
+    function closeProject() {
+      projectEl.classList.remove("open");
+      document.body.style.overflow = "";
+      projectEl.querySelectorAll("video").forEach(v => v.pause());
+      document.title = "Vishudh Chandarana | 3D Artist Portfolio";
+      if (location.hash && PROJECTS.some(p => p.id === location.hash.slice(1))) {
+        location.hash = "portfolio";
+      }
+    }
+
+    function route() {
+      const h = location.hash.slice(1);
+      PROJECTS.some(p => p.id === h) ? openProject(h) : (projectEl.classList.contains("open") && closeProject());
+    }
+
+    window.addEventListener("hashchange", route);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && projectEl.classList.contains("open")) closeProject(); });
+
+    drawFilters();
+    drawCards();
+    route();
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>

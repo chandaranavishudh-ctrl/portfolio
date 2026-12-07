@@ -421,11 +421,12 @@
           <div class="skills reveal">
             <span>Autodesk Maya</span>
             <span>Blender</span>
+            <span>Substance Painter</span>
+            <span>Photoshop</span>
+            <span>After Effects</span>
             <span>3D Environments</span>
             <span>Hard Surface Props</span>
             <span>Automotive Modeling</span>
-            <span>PBR Texturing</span>
-            <span>Lighting &amp; Rendering</span>
           </div>
         </div>
         <div class="about-visual reveal">
@@ -550,32 +551,32 @@
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- PROJECTS DATA PRE-FILLED WITH YOUR EXACT FILES ---------- */
+    /* ---------- PROJECTS DATA PRE-FILLED WITH UPDATED DETAILS ---------- */
     const PROJECTS = [
       {
         id: "humvee",
         cat: "Automotive",
-        title: "Humvee Concept Vehicle",
+        title: "Armored Outpost - Military Vehicle & Garage Environment",
         cover: "images/humvee-cover.jpg",
         color: "linear-gradient(135deg,#5a1030,#e0407a)",
-        intro: "A tactical military Humvee concept model constructed with hard-surface geometry, PBR texturing, and detailed chassis breakdown passes.",
-        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "4 weeks", Year: "2026" },
+        intro: "A heavy tactical military outpost environment incorporating hard-surface vehicle modeling, industrial garage architecture, and PBR lighting passes.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "3 weeks", Year: "2026" },
         blocks: [
           {
             type: "render",
             layout: "full",
-            title: "Final Studio Render",
+            title: "Final Render",
             img: "images/humvee-render-1.jpg",
             video: "",
-            text: "Hero angle detailing body paneling, industrial weathering, metallic reflection coats, and heavy chassis framing."
+            text: "Hero angle detailing body paneling, industrial weathering, metallic reflection coats, and heavy chassis framing within the outpost setting."
           },
           {
             type: "render",
             layout: "full",
-            title: "Secondary Studio View",
+            title: "Outpost Garage Environment",
             img: "images/humvee-render-2.jpg",
             video: "",
-            text: "Environmental studio lighting setup highlighting geometric depth, mechanical suspension, and rim details."
+            text: "Atmospheric garage environment render showcasing industrial studio lighting, modular asset layout, interior structural framing, and sci-fi background props without the vehicle."
           },
           {
             type: "wire",
@@ -599,7 +600,7 @@
             title: "Camera Fly-Through",
             img: "",
             video: "videos/humvee-cam-ani.mp4",
-            text: "Smooth camera movement exploring spatial depth, rim reflections, and volumetric studio lighting."
+            text: "Smooth camera movement exploring spatial depth, rim reflections, and volumetric garage lighting."
           },
           {
             type: "breakdown",
@@ -614,78 +615,78 @@
       {
         id: "koenigsegg",
         cat: "Automotive",
-        title: "Koenigsegg Supercar Concept",
+        title: "Koenigsegg Hypercar Concept Design",
         cover: "images/koenigsegg_R1.jpg",
         color: "linear-gradient(135deg,#1a1a4a,#54a0ff)",
         intro: "High-precision aerodynamic vehicle study exploring surface curvature flow, multi-coat lacquer paint, and reflection passes.",
-        facts: { Software: "Autodesk Maya, KeyShot", Render: "Arnold", Duration: "3 weeks", Year: "2026" },
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold", Duration: "3 weeks", Year: "2025" },
         blocks: [
           {
             type: "render",
             layout: "full",
-            title: "Front Hero Render",
+            title: "Hero Front Three-Quarter View",
             img: "images/koenigsegg_R1.jpg",
             video: "",
-            text: "Front profile highlighting sleek aerodynamic curvature, custom headlamp refractions, and glossy automotive finish."
+            text: "Primary front-three-quarter perspective highlighting sleek aerodynamic curvature, custom headlamp refractions, and glossy automotive finish."
           },
           {
             type: "render",
             layout: "full",
-            title: "Side Profile & Chassis",
+            title: "Side Profile Pass",
             img: "images/koenigsegg_R2.jpg",
             video: "",
-            text: "Low side view showcasing body proportions, carbon fiber trim, and wheel rim geometry."
+            text: "Clean side elevation view emphasizing vehicle proportions, low-profile silhouette, wheel rim geometry, and carbon fiber side trim."
           },
           {
             type: "render",
             layout: "split",
-            title: "Rear Quarter View",
+            title: "Rear Three-Quarter View",
             img: "images/koenigsegg_R3.jpg",
             video: "",
-            text: "Rear diffuser alignment and exhaust detailing created with precise surface subdivision."
+            text: "Rear perspective detailing active rear wing alignment, aggressive diffuser channels, and dual exhaust geometry."
           },
           {
             type: "render",
             layout: "split",
-            title: "Top Aero Curvature",
+            title: "Top Aero & Canopy Angle",
             img: "images/koenigsegg_R4.jpg",
             video: "",
-            text: "Top-down lighting pass highlighting windscreen glass reflections and continuous bonnet lines."
+            text: "Elevated high-angle shot highlighting windscreen glass reflections, continuous bonnet lines, and smooth canopy curvature."
           },
           {
             type: "render",
             layout: "full",
-            title: "Studio Lighting Detail",
+            title: "Close-Up Studio Lighting Detail",
             img: "images/koenigsegg_R5.jpg",
             video: "",
-            text: "Close-up studio render examining metallic flake paint shaders and ambient bounce light."
+            text: "Detailed studio shot highlighting high-gloss metallic paint shaders, specular bounce light, and PBR surface finish."
           },
           {
             type: "render",
             layout: "full",
-            title: "Clay Pass Angle",
+            title: "Studio Perspective Angle",
             img: "images/koenigsegg_R6.jpg",
             video: "",
-            text: "Subdivision clay pass validating surface curvature smoothness without pinching."
+            text: "Alternative studio angle focusing on surface continuity, edge bevel highlighting, and reflection highlights across curvature panels."
           },
           {
             type: "anim",
             layout: "full",
-            title: "360° Turntable",
+            title: "360° Turntable Animation",
             img: "",
             video: "videos/koenigsegg_Turn table.mp4",
-            text: "Full 360-degree turntable render displaying environmental light reflections across all body panels."
+            text: "Full 360-degree turntable video demonstrating environmental lighting interaction across all aerodynamic surfaces."
           }
         ]
       },
       {
         id: "cryo-pod",
         cat: "3D Environment",
-        title: "Cryo Pod Sci-Fi Environment",
+        title: "Cryo Pod Environment (Alien: Romulus)",
         cover: "images/cryo_pod_final.jpg",
         color: "linear-gradient(135deg,#0a2a4a,#00a8c6)",
-        intro: "Immersive sci-fi laboratory scene built around atmospheric volumetric lighting, glass reflections, and modular corridor assets.",
-        facts: { Software: "Autodesk Maya, Blender", Render: "Cycles", Duration: "2 weeks", Year: "2026" },
+        intro: "Immersive sci-fi laboratory environment inspired by Alien: Romulus, built around atmospheric volumetric lighting, glass refractions, and modular cryogenic chamber assets.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Cycles", Duration: "5-6 weeks", Year: "2025" },
         blocks: [
           {
             type: "render",
@@ -720,7 +721,7 @@
         cover: "images/mk49_final_render_v1.jpg",
         color: "linear-gradient(135deg,#2a0a4a,#8a5cff)",
         intro: "High-detail hero prop sculpted in Autodesk Maya with clean quad retopology and PBR compositing workflows.",
-        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "2 weeks", Year: "2026" },
+        facts: { Software: "Autodesk Maya, Substance, Photoshop, After Effects", Render: "Arnold Render", Duration: "2 weeks", Year: "2026" },
         blocks: [
           {
             type: "render",

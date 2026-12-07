@@ -1,75 +1,122 @@
-// 1. Interactive 3D Canvas Background (Three.js Wireframe Sphere/Knot)
-const canvas = document.getElementById('hero-canvas');
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  75, 
-  window.innerWidth / window.innerHeight, 
-  0.1, 
-  1000
-);
-camera.position.z = 4;
-
-const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
+/* ---------- 3D BACKGROUND (Three.js Wireframes & Stars) ---------- */
+const canvas = document.getElementById('bg-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
 
-// Create 3D TorusKnot
-const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
-const material = new THREE.MeshBasicMaterial({
-  color: 0x8a2be2,
-  wireframe: true,
-  transparent: true,
-  opacity: 0.45
-});
-const torusKnot = new THREE.Mesh(geometry, material);
-scene.add(torusKnot);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.z = 8;
 
-// Mouse Movement Interaction
-let mouseX = 0;
-let mouseY = 0;
+// Primary wireframe TorusKnot
+const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1.6, 0.45, 160, 20),
+  new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.35 })
+);
+knot.position.set(3, 0, 0);
+scene.add(knot);
 
-window.addEventListener('mousemove', (e) => {
-  mouseX = (e.clientX / window.innerWidth) - 0.5;
-  mouseY = (e.clientY / window.innerHeight) - 0.5;
-});
+// Secondary wireframe Icosahedron
+const ico = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.9, 1),
+  new THREE.MeshBasicMaterial({ color: 0x8a5cff, wireframe: true, transparent: true, opacity: 0.5 })
+);
+ico.position.set(-4, -2, -2);
+scene.add(ico);
 
-// Render Loop
-function animate() {
-  requestAnimationFrame(animate);
-
-  torusKnot.rotation.x += 0.003;
-  torusKnot.rotation.y += 0.005;
-
-  torusKnot.rotation.y += mouseX * 0.04;
-  torusKnot.rotation.x += mouseY * 0.04;
-
-  renderer.render(scene, camera);
+// Background Star Particles
+const count = 900;
+const pos = new Float32Array(count * 3);
+for (let i = 0; i < count * 3; i++) {
+  pos[i] = (Math.random() - 0.5) * 30;
 }
 
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const particles = new THREE.Points(
+  pGeo,
+  new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, transparent: true, opacity: 0.7 })
+);
+scene.add(particles);
+
+// Mouse parallax effect
+let mx = 0, my = 0;
+window.addEventListener('mousemove', e => {
+  mx = (e.clientX / window.innerWidth - 0.5) * 2;
+  my = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+// Animation Loop
+function animate() {
+  requestAnimationFrame(animate);
+  const t = performance.now() * 0.0004;
+
+  knot.rotation.x = t;
+  knot.rotation.y = t * 1.3;
+
+  ico.rotation.x = -t * 1.5;
+  ico.rotation.y = t;
+
+  particles.rotation.y = t * 0.15;
+
+  // Smooth camera tracking + scroll displacement
+  camera.position.x += (mx * 0.8 - camera.position.x) * 0.04;
+  camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+  
+  const scrollY = window.scrollY / 1000;
+  knot.position.y = -scrollY * 1.5;
+
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+}
 animate();
 
-// Window Resize Handler
+// Handle Window Resize
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// 2. Portfolio Showcase Category Filtering
-const filterButtons = document.querySelectorAll('.cat-btn');
-const portfolioCards = document.querySelectorAll('.portfolio-card');
+/* ---------- MOBILE NAVIGATION MENU ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
 
-filterButtons.forEach(button => {
+menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => nav.classList.remove('open'));
+});
+
+/* ---------- ACTIVE NAVBAR LINK ON SCROLL ---------- */
+const sections = document.querySelectorAll('section');
+const links = document.querySelectorAll('nav a');
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => spy.observe(s));
+
+/* ---------- PORTFOLIO CATEGORY FILTERING ---------- */
+const catButtons = document.querySelectorAll('.cat-btn');
+const workCards = document.querySelectorAll('.work-card');
+
+catButtons.forEach(button => {
   button.addEventListener('click', () => {
-    filterButtons.forEach(btn => btn.classList.remove('active'));
+    catButtons.forEach(btn => btn.classList.remove('active'));
     button.classList.add('active');
 
-    const filterValue = button.getAttribute('data-filter');
+    const filter = button.getAttribute('data-filter');
 
-    portfolioCards.forEach(card => {
+    workCards.forEach(card => {
       const category = card.getAttribute('data-category');
-      if (filterValue === 'all' || category === filterValue) {
+      if (filter === 'all' || category === filter) {
         card.classList.remove('hide');
       } else {
         card.classList.add('hide');
@@ -78,43 +125,13 @@ filterButtons.forEach(button => {
   });
 });
 
-// 3. Mobile Navigation Menu Toggle
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-
-hamburger.addEventListener('click', () => {
-  if (navLinks.style.display === 'flex') {
-    navLinks.style.display = 'none';
-  } else {
-    navLinks.style.display = 'flex';
-    navLinks.style.flexDirection = 'column';
-    navLinks.style.position = 'absolute';
-    navLinks.style.top = '70px';
-    navLinks.style.left = '0';
-    navLinks.style.width = '100%';
-    navLinks.style.background = '#0b0d14';
-    navLinks.style.padding = '1.5rem';
-  }
-});
-
-// 4. Scroll Reveal & Linear Wipe Observer Animations
-const revealElements = document.querySelectorAll('.reveal-scroll, .reveal-wipe');
-
-const observerOptions = {
-  root: null,
-  threshold: 0.15,
-  rootMargin: '0px 0px -50px 0px'
-};
-
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('active-reveal');
-      observer.unobserve(entry.target); // Trigger animation once
+/* ---------- SCROLL REVEAL OBSERVER ---------- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
     }
   });
-}, observerOptions);
+}, { threshold: 0.15 });
 
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));

@@ -615,7 +615,7 @@
       {
         id: "koenigsegg",
         cat: "Automotive",
-        title: "Koenigsegg Hypercar Concept Design",
+        title: "Koenigsegg Hypercar",
         cover: "images/koenigsegg_R3.jpg",
         color: "linear-gradient(135deg,#1a1a4a,#54a0ff)",
         intro: "High-precision aerodynamic vehicle study exploring surface curvature flow, custom sponsor livery branding, and reflection passes.",
@@ -627,7 +627,7 @@
             title: "Side Profile Pass",
             img: "images/koenigsegg_R1.jpg",
             video: "",
-            text: "Clean side profile view emphasizing the low-profile aerodynamic silhouette, wheel rim geometry, red Agera RS body panels, and side skirt vent detailing."
+            text: ""
           },
           {
             type: "render",
@@ -635,7 +635,7 @@
             title: "Rear Three-Quarter View",
             img: "images/koenigsegg_R2.jpg",
             video: "",
-            text: "Rear three-quarter perspective detailing active rear wing alignment, carbon fiber engine canopy, aggressive diffuser channels, and dual exhaust geometry."
+            text: ""
           },
           {
             type: "render",
@@ -643,7 +643,7 @@
             title: "Front Three-Quarter View",
             img: "images/koenigsegg_R3.jpg",
             video: "",
-            text: "Hero front three-quarter perspective highlighting the aggressive carbon fiber front splitter, custom headlight refractions, carbon hood striping, and sleek body curvature."
+            text: ""
           },
           {
             type: "render",
@@ -651,7 +651,7 @@
             title: "Sponsor Livery Rear Three-Quarter View",
             img: "images/koenigsegg_R4.jpg",
             video: "",
-            text: "Rear three-quarter perspective featuring white custom sponsor livery, active rear wing, Ray-Ban roof accent, and rear aero diffuser styling."
+            text: ""
           },
           {
             type: "render",
@@ -659,7 +659,7 @@
             title: "Sponsor Livery Front Three-Quarter View",
             img: "images/koenigsegg_R5.jpg",
             video: "",
-            text: "Hero front three-quarter view showcasing Rust-eze hood decal, carbon splitter, white racing bodywork, and LED headlamp refractions."
+            text: ""
           },
           {
             type: "render",
@@ -667,7 +667,7 @@
             title: "Sponsor Livery Side Profile",
             img: "images/koenigsegg_R6.jpg",
             video: "",
-            text: "Full side profile render displaying sponsor graphics, Rolex and YouTube livery decals, red windshield frame accents, and high-contrast carbon side skirts."
+            text: ""
           },
           {
             type: "anim",
@@ -675,7 +675,7 @@
             title: "360° Turntable Animation",
             img: "",
             video: "videos/koenigsegg_Turn table.mp4",
-            text: "Full 360-degree turntable video demonstrating environmental lighting interaction across all aerodynamic surfaces."
+            text: ""
           }
         ]
       },
@@ -804,7 +804,10 @@
       const next = PROJECTS[(i + 1) % PROJECTS.length];
 
       const blocksHTML = p.blocks.map(b => {
-        const text = `<div class="tx"><div class="lbl">${LABELS[b.type]}</div><h2>${b.title}</h2>${b.text.split("\n\n").map(t => `<p>${t}</p>`).join("")}</div>`;
+        const showLbl = p.id === "koenigsegg" ? false : true;
+        const lblHTML = showLbl && LABELS[b.type] ? `<div class="lbl">${LABELS[b.type]}</div>` : "";
+        const pHTML = b.text ? b.text.split("\n\n").map(t => `<p>${t}</p>`).join("") : "";
+        const text = `<div class="tx">${lblHTML}<h2>${b.title}</h2>${pHTML}</div>`;
         const m = `<div class="media">${mediaHTML(b, p)}</div>`;
         const lay = b.layout || "full";
         return `<div class="blk ${lay === "full" ? "full" : "split " + (lay === "rev" ? "rev" : "")}">${m}${text}</div>`;

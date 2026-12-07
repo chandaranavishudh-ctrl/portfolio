@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishudh Chandarana | Links</title>
+  <meta name="description" content="3D Artist & Digital Creator specializing in Autodesk Maya & Blender. Connect via ArtStation, Instagram, LinkedIn, and Portfolio." />
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>V</text></svg>" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07070d;
+      --card-bg: rgba(22, 22, 34, 0.65);
+      --card-hover: rgba(0, 229, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-hover: #00e5ff;
+      --text: #eaeaf5;
+      --muted: #a0a0c0;
+      --accent: #00e5ff;
+      --accent-glow: rgba(0, 229, 255, 0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    /* Interactive 3D Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Container Card */
+    .bio-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Avatar */
+    .avatar-wrapper {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), #8a5cff);
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg);
+      display: block;
+    }
+
+    /* Name & Bio */
+    .profile-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .profile-bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 24px;
+    }
+
+    /* Social Icons Row */
+    .social-icons {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .social-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .social-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .social-icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    /* Link Buttons Stack */
+    .links-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .link-card {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--border-hover);
+      background: var(--card-hover);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+
+    .link-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    /* Footer */
+    .bio-footer {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 3D Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="bio-container">
+    
+    <!-- Profile Photo -->
+    <div class="avatar-wrapper">
+      <img src="images/me.jpg" alt="Vishudh Chandarana" class="avatar-img" onerror="this.src='https://via.placeholder.com/150/0e0e1a/00e5ff?text=VC'" />
+    </div>
+
+    <!-- Name & Short Intro -->
+    <h1 class="profile-name">VISHUDH CHANDARANA</h1>
+    <p class="profile-bio">
+      Driven by a passion for 3D artistry, hard-surface automotive modeling, and surreal environments. Crafting high-detail digital assets with Autodesk Maya &amp; Blender.
+    </p>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <!-- ArtStation -->
+      <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="social-icon-btn" title="ArtStation">
+        <svg viewBox="0 0 24 24"><path d="M0 17.723l2.027 3.504h.001c.7.1 1.458-.164 1.889-.785l1.636-2.719H0zm24 .042l-1.004-1.75-2.02-3.486-5.834-10.15c-.461-.806-1.442-1.127-2.274-.746-.3.137-.558.375-.729.673l-4.103 7.159 10.999 10.457c.563-.105 1.077-.442 1.385-.972l3.577-6.185h.003zm-14.809-1.95l-3.324-5.757-4.492 7.781h7.816z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="social-icon-btn" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="social-icon-btn" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      </a>
+      <!-- Email -->
+      <a href="mailto:chandaranavishudh@gmail.com" class="social-icon-btn" title="Email Me">
+        <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+      </a>
+    </div>
+
+    <!-- Link Buttons Stack -->
+    <div class="links-stack">
+      <a href="index.html" class="link-card">
+        🌐 3D Interactive Portfolio Website
+      </a>
+      <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="link-card">
+        🎨 Full Artwork Gallery (ArtStation)
+      </a>
+      <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="link-card">
+        📸 Instagram Renders &amp; Behind-the-Scenes
+      </a>
+      <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="link-card">
+        💼 Professional Profile (LinkedIn)
+      </a>
+      <a href="mailto:chandaranavishudh@gmail.com" class="link-card">
+        ✉️ Contact for Work &amp; Collaborations
+      </a>
+    </div>
+
+    <footer class="bio-footer">
+      © 2026 VISHUDH CHANDARANA
+    </footer>
+
+  </main>
+
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* ---------- Ambient 3D Background ---------- */
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 7;
+
+    // Floating Torus Mesh
+    const geometry = new THREE.TorusGeometry(2.2, 0.5, 30, 100);
+    const material = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22
+    });
+    const torus = new THREE.Mesh(geometry, material);
+    scene.add(torus);
+
+    // Particle Stars
+    const count = 600;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 24;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0x8a5cff, size: 0.035, transparent: true, opacity: 0.6 })
+    );
+    scene.add(particles);
+
+    // Mouse Parallax
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.0003;
+
+      torus.rotation.x = t * 0.8;
+      torus.rotation.y = t * 1.2;
+      particles.rotation.y = t * 0.2;
+
+      camera.position.x += (mx * 0.5 - camera.position.x) * 0.05;
+      camera.position.y += (-my * 0.5 - camera.position.y) * 0.05;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

@@ -1,57 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vishudh Chandarana | 3D Artist Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- FontAwesome for Social Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="Vishudh Chandarana – 3D Artist specializing in Autodesk Maya & Blender 3D modeling, surreal environments, hard-surface props, and automotive design." />
+  
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <!-- Three.js Library for 3D Background Canvas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js 3D Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <a href="#home" class="logo">VISHUDH<span class="dot">.</span></a>
-    <nav>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- NAVIGATION BAR -->
+  <header>
+    <a href="#home" class="logo">VISHUDH<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <div class="hamburger" id="hamburger">
-      <i class="fa-solid fa-bars"></i>
-    </div>
   </header>
 
-  <!-- HOME HERO SECTION -->
-  <section id="home" class="hero-section">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-content reveal-scroll">
-      <div class="badge">3D Artist & Digital Creator</div>
-      <h1>Crafting Digital Dimensions & 3D Worlds</h1>
-      <p>Specializing in Autodesk Maya & Blender 3D modeling, surreal environment creation, hard-surface assets, and automotive visual design.</p>
-      <div class="hero-btns">
-        <a href="#portfolio" class="btn btn-primary">Explore Portfolio <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home">
+      <p class="hero-tag">3D ARTIST & DIGITAL CREATOR</p>
+      <h1>VISHUDH<br />CHANDARANA</h1>
+      <p class="hero-role"><b>AUTODESK MAYA</b> | <b>BLENDER</b> | <b>3D MODELING</b></p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn btn-primary">View Showcase</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
       </div>
-    </div>
-  </section>
+      <div class="scroll-hint">SCROLL ↓</div>
+    </section>
 
-  <!-- PORTFOLIO SECTION -->
-  <section id="portfolio" class="section dark-bg">
-    <div class="container">
-      <h2 class="section-title reveal-scroll">SHOWCASE</h2>
-      <p class="section-subtitle reveal-scroll">Select a category to view specialized 3D work & renders</p>
-      
-      <!-- Category Filter Tabs -->
-      <div class="category-tabs reveal-scroll">
+    <!-- PORTFOLIO / SHOWCASE SECTION -->
+    <section id="portfolio">
+      <h2 class="section-title reveal">SHOW<span>CASE</span></h2>
+      <p class="section-sub reveal">
+        Select a category below to explore specialized 3D renders, hard-surface assets, and environments.
+      </p>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs reveal">
         <button class="cat-btn active" data-filter="all">All Works</button>
         <button class="cat-btn" data-filter="environment">3D Environment</button>
         <button class="cat-btn" data-filter="asset">Prop & Asset</button>
@@ -59,105 +68,101 @@
       </div>
 
       <!-- Portfolio Grid -->
-      <div class="portfolio-grid">
-        <!-- 3D Environment Item -->
-        <div class="portfolio-card reveal-wipe" data-category="environment">
-          <div class="card-img env-bg">
-            <span class="card-tag">3D Environment</span>
-          </div>
-          <div class="card-info">
+      <div class="grid-3" id="workGrid">
+        <!-- 3D Environment -->
+        <div class="work-card reveal" data-category="environment" style="--g: linear-gradient(135deg, #0a2a4a, #00a8c6)">
+          <div class="card-bg-gradient"></div>
+          <div class="overlay">
+            <small>3D ENVIRONMENT</small>
             <h3>Sci-Fi Environment</h3>
-            <p>Atmospheric environment lighting, volumetric shaders, and modular assets built in Autodesk Maya & Blender.</p>
+            <p>Atmospheric environment lighting, volumetric shaders, and modular assets built in Maya & Blender.</p>
           </div>
         </div>
 
-        <!-- Prop & Asset Item -->
-        <div class="portfolio-card reveal-wipe" data-category="asset">
-          <div class="card-img asset-bg">
-            <span class="card-tag">Prop & Asset</span>
-          </div>
-          <div class="card-info">
-            <h3>Hard Surface Prop</h3>
-            <p>High-detail Maya prop modeling, clean topology, PBR texturing, and game-ready asset optimization.</p>
+        <!-- Prop & Asset -->
+        <div class="work-card reveal" data-category="asset" style="--g: linear-gradient(135deg, #2a0a4a, #8a5cff)">
+          <div class="card-bg-gradient"></div>
+          <div class="overlay">
+            <small>PROP & ASSET</small>
+            <h3>Hard Surface Asset</h3>
+            <p>High-detail prop modeling, PBR texturing, clean geometry, and game-ready asset optimization.</p>
           </div>
         </div>
 
-        <!-- Automotive Item -->
-        <div class="portfolio-card reveal-wipe" data-category="automotive">
-          <div class="card-img auto-bg">
-            <span class="card-tag">Automotive</span>
-          </div>
-          <div class="card-info">
+        <!-- Automotive -->
+        <div class="work-card reveal" data-category="automotive" style="--g: linear-gradient(135deg, #4a0a2a, #ff4d8d)">
+          <div class="card-bg-gradient"></div>
+          <div class="overlay">
+            <small>AUTOMOTIVE</small>
             <h3>Vehicle & Concept Model</h3>
-            <p>Precise 3D car and vehicle concept renders, studio lighting setups, and realistic metallic shaders.</p>
+            <p>Precise 3D car and ship concept renders, studio lighting setups, and realistic metallic shaders.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ABOUT SECTION -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title reveal-scroll">About Me</h2>
-      <div class="about-grid">
-        <!-- Left: Expanded About Text -->
-        <div class="about-text reveal-scroll">
-          <h3>Hello, I'm <span class="highlight">Vishudh Chandarana</span></h3>
-          <p>I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D environments, and high-detail automotive modeling. Powered by standard industry software like <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets with clean geometry, optimized topology, and photorealistic PBR materials.</p>
-          <p>Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism. I am constantly pushing creative boundaries to bring surreal concepts into detailed 3D dimensions.</p>
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-text">
+          <h2 class="section-title reveal">About <span>Me</span></h2>
+          <h3 class="about-heading reveal">Hello, I'm <span class="accent-text">Vishudh Chandarana</span></h3>
+          <p class="reveal">
+            I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D environments, and high-detail automotive modeling. Powered by standard industry software like <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets with clean geometry, optimized topology, and photorealistic PBR materials.
+          </p>
+          <p class="reveal">
+            Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism. I am constantly pushing creative boundaries to bring surreal concepts into detailed 3D dimensions.
+          </p>
           
-          <div class="skills-list">
-            <span class="skill-tag highlight-tag">Autodesk Maya</span>
-            <span class="skill-tag">Blender</span>
-            <span class="skill-tag">3D Environments</span>
-            <span class="skill-tag">Hard Surface Props</span>
-            <span class="skill-tag">Automotive Modeling</span>
-            <span class="skill-tag">PBR Texturing</span>
-            <span class="skill-tag">Lighting & Rendering</span>
+          <div class="skills-tags reveal">
+            <span class="tag tag-accent">Autodesk Maya</span>
+            <span class="tag">Blender</span>
+            <span class="tag">3D Environments</span>
+            <span class="tag">Hard Surface Props</span>
+            <span class="tag">Automotive Modeling</span>
+            <span class="tag">PBR Texturing</span>
+            <span class="tag">Lighting & Rendering</span>
           </div>
         </div>
 
-        <!-- Right: Image Frame with Wipe Animation Reveal -->
-        <div class="about-image-wrapper reveal-wipe">
-          <div class="image-card">
-            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80" alt="Vishudh Chandarana 3D Artist" class="profile-img">
-            <div class="image-overlay"></div>
-          </div>
+        <!-- Right Side Dummy Image Frame -->
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80" alt="Vishudh Chandarana" class="about-img" />
+          <div class="img-frame-overlay"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="section dark-bg">
-    <div class="container text-center reveal-scroll">
-      <h2 class="section-title">Let's Connect</h2>
-      <p class="contact-desc">Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.</p>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+      <p class="section-sub reveal">
+        Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.
+      </p>
 
-      <!-- Horizontal Social Buttons -->
-      <div class="social-icon-row">
-        <a href="mailto:chandaranavishudh@gmail.com" target="_blank" class="social-circle-btn" title="Email">
+      <a class="big-mail reveal" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a>
+
+      <!-- Horizontal Social Platforms -->
+      <div class="socials reveal">
+        <a href="mailto:chandaranavishudh@gmail.com" target="_blank" rel="noopener" class="social-circle-btn" title="Email">
           <i class="fa-regular fa-envelope"></i>
         </a>
-        <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" class="social-circle-btn" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="social-circle-btn" title="LinkedIn">
           <i class="fa-brands fa-linkedin-in"></i>
         </a>
-        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" class="social-circle-btn" title="ArtStation">
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="social-circle-btn" title="ArtStation">
           <i class="fa-brands fa-artstation"></i>
         </a>
-        <a href="https://www.instagram.com/vishudh__" target="_blank" class="social-circle-btn" title="Instagram">
+        <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="social-circle-btn" title="Instagram">
           <i class="fa-brands fa-instagram"></i>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>&copy; 2026 Vishudh Chandarana. All rights reserved.</p>
-  </footer>
+  <footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
 
+  <!-- Script File -->
   <script src="script.js"></script>
 </body>
 </html>

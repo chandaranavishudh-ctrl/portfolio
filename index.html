@@ -175,7 +175,6 @@
     }
     .work-card:hover { transform: scale(1.03); border-color: var(--accent); }
 
-    /* dummy grid pattern + play button */
     .work-card::before {
       content: ''; position: absolute; inset: 0;
       background-image:
@@ -295,7 +294,7 @@
     .blk .tx p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; line-height: 1.7; }
     .blk.full .tx { max-width: 760px; margin-top: 22px; }
     .blk.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center; }
-    .blk.split.rev { grid-template-columns: 1fr 1.4fr; }
+    .blk.split.rev { display: grid; grid-template-columns: 1fr 1.4fr; gap: 44px; align-items: center; }
     .blk.split.rev .media { order: 2; }
     
     .media { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
@@ -431,7 +430,7 @@
         </div>
         <div class="about-visual reveal">
           VISHUDH<br />CHANDARANA
-          <img src="images/profile.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove()" />
+          <img src="images/me.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove()" />
         </div>
       </div>
     </section>
@@ -551,90 +550,202 @@
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- PROJECTS DATA & POST BREAKDOWN SYSTEM ---------- */
+    /* ---------- PROJECTS DATA PRE-FILLED WITH YOUR EXACT FILES ---------- */
     const PROJECTS = [
       {
-        id: "sci-fi-environment",
-        cat: "3D Environment",
-        title: "Sci-Fi Environment",
-        cover: "images/project1.jpg",
-        color: "linear-gradient(135deg,#0a2a4a,#00a8c6)",
-        intro: "A moody futuristic corridor built around spatial lighting, scale and atmospheric depth in Autodesk Maya.",
-        facts: { Software: "Maya, Blender", Render: "Arnold / Cycles", Duration: "3 weeks", Year: "2026" },
-        blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project1.jpg", video: "", text: "This is the hero shot. Explaining spatial lighting, atmosphere, and volumetric fog composition.\n\nCrafted with photorealistic PBR shading and modular hard-surface assets." },
-          { type: "wire", layout: "split", title: "Wireframe & Ambient Occlusion", img: "", video: "", text: "Clean quad mesh flow and polycount distribution. Optimized geometry constructed in Autodesk Maya." },
-          { type: "ref", layout: "rev", title: "Reference & Inspiration", img: "", video: "", text: "Industrial concept art reference and spatial architecture studies." },
-          { type: "anim", layout: "full", title: "Camera Animation", img: "", video: "", text: "Smooth cinematic camera movement highlighting scene depth and volumetric lighting." },
-          { type: "breakdown", layout: "split", title: "Breakdown", img: "", video: "", text: "Step-by-step production pipeline: blockout, Maya asset modeling, PBR texturing, lighting, and compositing." }
-        ]
-      },
-      {
-        id: "hard-surface-prop",
-        cat: "Prop & Asset",
-        title: "Hard Surface Prop",
-        cover: "images/project2.jpg",
-        color: "linear-gradient(135deg,#2a0a4a,#8a5cff)",
-        intro: "A detailed hard-surface hero prop modeled with clean topology and game-ready PBR texturing passes.",
-        facts: { Software: "Maya, Substance Painter", Polycount: "38k tris", Duration: "2 weeks", Year: "2026" },
-        blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project2.jpg", video: "", text: "High-detail hero prop detailing paneling, mechanical joints, and industrial surface wear." },
-          { type: "wire", layout: "split", title: "Wireframe", img: "", video: "", text: "Clean bevel topology, edge loop preservation, and baking optimization." },
-          { type: "breakdown", layout: "rev", title: "Breakdown", img: "", video: "", text: "High-poly sculpt, low-poly retopology, normal baking, and texturing stages." }
-        ]
-      },
-      {
-        id: "vehicle-concept-model",
+        id: "humvee",
         cat: "Automotive",
-        title: "Vehicle & Concept Model",
-        cover: "images/project3.jpg",
-        color: "linear-gradient(135deg,#4a0a2a,#ff4d8d)",
-        intro: "A concept supercar focused on aerodynamic surface curvature quality, reflections, and studio lighting.",
-        facts: { Software: "Maya, KeyShot", Render: "Arnold", Duration: "4 weeks", Year: "2026" },
+        title: "Humvee Concept Vehicle",
+        cover: "images/humvee-cover.jpg",
+        color: "linear-gradient(135deg,#5a1030,#e0407a)",
+        intro: "A tactical military Humvee concept model constructed with hard-surface geometry, PBR texturing, and detailed chassis breakdown passes.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "4 weeks", Year: "2026" },
         blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project3.jpg", video: "", text: "Hero automotive angle demonstrating multi-layer metallic shaders and realistic glass refractions." },
-          { type: "ref", layout: "split", title: "Reference", img: "", video: "", text: "Aerodynamic body blueprints and luxury sports car concept references." },
-          { type: "wire", layout: "rev", title: "Wireframe", img: "", video: "", text: "Surface flow curvature and precise panel gap topology modeled in Autodesk Maya." },
-          { type: "anim", layout: "full", title: "Turntable", img: "", video: "", text: "360° studio lighting turntable showcasing metallic paint reflections." }
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Studio Render",
+            img: "images/humvee-render-1.jpg",
+            video: "",
+            text: "Hero angle detailing body paneling, industrial weathering, metallic reflection coats, and heavy chassis framing."
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Secondary Studio View",
+            img: "images/humvee-render-2.jpg",
+            video: "",
+            text: "Environmental studio lighting setup highlighting geometric depth, mechanical suspension, and rim details."
+          },
+          {
+            type: "wire",
+            layout: "split",
+            title: "Wireframe & Topology Pass",
+            img: "images/humvee-wireframe.jpg",
+            video: "",
+            text: "Clean quad mesh flow, edge loop density, and panel gap topology modeled in Autodesk Maya."
+          },
+          {
+            type: "wire",
+            layout: "split",
+            title: "Ambient Occlusion Shading",
+            img: "images/humvee-ao.jpg",
+            video: "",
+            text: "Diffuse ambient occlusion render pass showcasing geometric contact shadows and micro-bevel detail."
+          },
+          {
+            type: "anim",
+            layout: "full",
+            title: "Camera Fly-Through",
+            img: "",
+            video: "videos/humvee-cam-ani.mp4",
+            text: "Smooth camera movement exploring spatial depth, rim reflections, and volumetric studio lighting."
+          },
+          {
+            type: "breakdown",
+            layout: "split",
+            title: "Production Breakdown",
+            img: "",
+            video: "videos/humvee-breakdown.mp4",
+            text: "Complete production breakdown covering blockout, Maya high-poly sculpting, retopology, and PBR baking."
+          }
         ]
       },
       {
-        id: "surreal-environment",
-        cat: "3D Environment",
-        title: "Surreal Environment",
-        cover: "images/project4.jpg",
-        color: "linear-gradient(135deg,#0a4a2a,#1dd1a1)",
-        intro: "A dreamlike world where surreal landscape composition meets realistic spatial lighting.",
-        facts: { Software: "Blender, Maya", Render: "Cycles", Duration: "2 weeks", Year: "2026" },
-        blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project4.jpg", video: "", text: "Exploring atmospheric contrast, light refraction, and surreal spatial aesthetics." },
-          { type: "breakdown", layout: "split", title: "Breakdown", img: "", video: "", text: "Environment assembly from modular assets to final composition." }
-        ]
-      },
-      {
-        id: "game-ready-asset",
-        cat: "Prop & Asset",
-        title: "Game-Ready Asset",
-        cover: "images/project5.jpg",
-        color: "linear-gradient(135deg,#4a2a0a,#ff9f43)",
-        intro: "An optimized asset prepared for real-time engines featuring low-poly Maya retopology.",
-        facts: { Software: "Maya, Substance", Engine: "Marmoset Toolbag", Duration: "1 week", Year: "2026" },
-        blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project5.jpg", video: "", text: "Real-time Marmoset toolbag render showing PBR material roughness and normal details." },
-          { type: "wire", layout: "split", title: "Wireframe & UVs", img: "", video: "", text: "Optimized UV unwrap layout and texel density distribution." }
-        ]
-      },
-      {
-        id: "studio-car-render",
+        id: "koenigsegg",
         cat: "Automotive",
-        title: "Studio Car Render",
-        cover: "images/project6.jpg",
+        title: "Koenigsegg Supercar Concept",
+        cover: "images/koenigsegg_R1.jpg",
         color: "linear-gradient(135deg,#1a1a4a,#54a0ff)",
-        intro: "High-precision vehicle studio composition with metallic paint reflection testing.",
-        facts: { Software: "Autodesk Maya", Render: "Arnold", Duration: "2 weeks", Year: "2026" },
+        intro: "High-precision aerodynamic vehicle study exploring surface curvature flow, multi-coat lacquer paint, and reflection passes.",
+        facts: { Software: "Autodesk Maya, KeyShot", Render: "Arnold", Duration: "3 weeks", Year: "2026" },
         blocks: [
-          { type: "render", layout: "full", title: "Final Render", img: "images/project6.jpg", video: "", text: "High-precision vehicle studio composition with metallic paint reflection testing." },
-          { type: "wire", layout: "split", title: "Wireframe Pass", img: "", video: "", text: "Demonstrating quad surface flow and mesh resolution." }
+          {
+            type: "render",
+            layout: "full",
+            title: "Front Hero Render",
+            img: "images/koenigsegg_R1.jpg",
+            video: "",
+            text: "Front profile highlighting sleek aerodynamic curvature, custom headlamp refractions, and glossy automotive finish."
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Side Profile & Chassis",
+            img: "images/koenigsegg_R2.jpg",
+            video: "",
+            text: "Low side view showcasing body proportions, carbon fiber trim, and wheel rim geometry."
+          },
+          {
+            type: "render",
+            layout: "split",
+            title: "Rear Quarter View",
+            img: "images/koenigsegg_R3.jpg",
+            video: "",
+            text: "Rear diffuser alignment and exhaust detailing created with precise surface subdivision."
+          },
+          {
+            type: "render",
+            layout: "split",
+            title: "Top Aero Curvature",
+            img: "images/koenigsegg_R4.jpg",
+            video: "",
+            text: "Top-down lighting pass highlighting windscreen glass reflections and continuous bonnet lines."
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Studio Lighting Detail",
+            img: "images/koenigsegg_R5.jpg",
+            video: "",
+            text: "Close-up studio render examining metallic flake paint shaders and ambient bounce light."
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Clay Pass Angle",
+            img: "images/koenigsegg_R6.jpg",
+            video: "",
+            text: "Subdivision clay pass validating surface curvature smoothness without pinching."
+          },
+          {
+            type: "anim",
+            layout: "full",
+            title: "360° Turntable",
+            img: "",
+            video: "videos/koenigsegg_Turn table.mp4",
+            text: "Full 360-degree turntable render displaying environmental light reflections across all body panels."
+          }
+        ]
+      },
+      {
+        id: "cryo-pod",
+        cat: "3D Environment",
+        title: "Cryo Pod Sci-Fi Environment",
+        cover: "images/cryo_pod_final.jpg",
+        color: "linear-gradient(135deg,#0a2a4a,#00a8c6)",
+        intro: "Immersive sci-fi laboratory scene built around atmospheric volumetric lighting, glass reflections, and modular corridor assets.",
+        facts: { Software: "Autodesk Maya, Blender", Render: "Cycles", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Environment Render",
+            img: "images/cryo_pod_final.jpg",
+            video: "",
+            text: "Hero lighting pass demonstrating cold blue atmospheric fog, emissive panel lights, and glass shader refractions."
+          },
+          {
+            type: "ref",
+            layout: "split",
+            title: "Concept & Reference Board",
+            img: "images/cryo_pod_ref_image.jpeg",
+            video: "",
+            text: "Initial visual reference gathering for industrial sci-fi architecture, pipe work, and modular wall plating."
+          },
+          {
+            type: "breakdown",
+            layout: "full",
+            title: "Environment Breakdown Video",
+            img: "",
+            video: "videos/cryo_pod_breakdown.mp4",
+            text: "Walkthrough of scene layout, asset placement, volumetric lighting setups, and final composite adjustments."
+          }
+        ]
+      },
+      {
+        id: "mk49",
+        cat: "Prop & Asset",
+        title: "Mark 49 Hard-Surface Asset",
+        cover: "images/mk49_final_render_v1.jpg",
+        color: "linear-gradient(135deg,#2a0a4a,#8a5cff)",
+        intro: "High-detail hero prop sculpted in Autodesk Maya with clean quad retopology and PBR compositing workflows.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Render Pass",
+            img: "images/mk49_final_render_v1.jpg",
+            video: "",
+            text: "High-poly hero asset render with micro-scratch detail, metallic wear, and physical material parameters."
+          },
+          {
+            type: "breakdown",
+            layout: "full",
+            title: "Compositing & Scene Workflow",
+            img: "images/mk49_SCENE BREAKDOWN & COMPOSITING WORKFLOW.png",
+            video: "",
+            text: "Complete node breakdown demonstrating lighting passes, ambient occlusion layering, and final post-processing."
+          },
+          {
+            type: "breakdown",
+            layout: "split",
+            title: "Turntable & Asset Animation",
+            img: "",
+            video: "videos/mk49_breakdown.mp4",
+            text: "Interactive video breakdown showcasing geometry distribution and material map layering."
+          }
         ]
       }
     ];

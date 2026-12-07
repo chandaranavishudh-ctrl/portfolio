@@ -84,4 +84,224 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:v
 .phero small{color:var(--cy);letter-spacing:4px;text-transform:uppercase;font-size:.75rem}
 .phero h1{font-size:clamp(2rem,6vw,4rem);font-weight:900;margin:8px 0 14px;line-height:1.1}
 .phero p{color:var(--mut);max-width:720px}
-.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:28px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1
+.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:28px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div span{display:block;color:var(--mut);font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+.facts div b{font-weight:500}
+.blk{padding:46px 0;animation:pop .6s both}
+.blk .lbl{color:var(--cy);letter-spacing:3px;font-size:.72rem;text-transform:uppercase;margin-bottom:6px}
+.blk h2{font-size:clamp(1.3rem,3vw,1.9rem);margin-bottom:12px}
+.blk .tx p{color:var(--mut);margin-bottom:12px}
+.blk.full .tx{max-width:760px;margin-top:22px}
+.blk.split{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:center}
+.blk.split.rev{grid-template-columns:1fr 1.4fr}.blk.split.rev .media{order:2}
+.media{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.media img,.media video{display:block;width:100%;height:auto}
+.ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:#ffffffb3;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;position:relative;background-size:cover}
+.ph.wire{background-image:repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 22px)}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:50px 0 80px}
+.pnav button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--txt);cursor:pointer;text-align:left;font-family:inherit;transition:.2s}
+.pnav button:hover{border-color:var(--cy)}.pnav button:last-child{text-align:right}
+.pnav small{color:var(--mut);display:block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+@media(max-width:820px){
+ nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+ nav ul.show{display:flex}#burger{display:block}
+ .about,.blk.split,.blk.split.rev{grid-template-columns:1fr}.blk.split.rev .media{order:0}
+ section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a href="#home" class="logo">VISHUDH<span>.</span></a>
+ <button id="burger" aria-label="Menu">☰</button>
+ <ul id="menu">
+  <li><a href="#home">Home</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+ </ul>
+</div></nav>
+
+<section id="home"><div class="wrap">
+ <div class="eyebrow">3D Artist &amp; Digital Creator</div>
+ <h1>VISHUDH<br><em>CHANDARANA</em></h1>
+ <p>Crafting Digital Dimensions &amp; 3D Worlds. Specializing in Autodesk Maya &amp; Blender 3D modeling, surreal environment creation, hard-surface assets, and automotive visual design.</p>
+ <a class="btn fill" href="#portfolio">Explore Portfolio</a><a class="btn" href="#contact">Let's Connect</a>
+</div></section>
+
+<section id="expertise"><div class="wrap">
+ <h2 class="sec-title">What I <b>Create</b></h2>
+ <p class="sub">Clean geometry, optimized topology and photorealistic PBR materials.</p>
+ <div class="grid3">
+  <div class="box"><div class="ic">🌌</div><h3>3D ENVIRONMENTS</h3><p>Immersive sci-fi worlds with atmospheric lighting, volumetric shaders and modular assets.</p></div>
+  <div class="box"><div class="ic">🛠️</div><h3>HARD SURFACE PROPS</h3><p>High-detail props with clean topology, PBR texturing and game-ready optimization.</p></div>
+  <div class="box"><div class="ic">🚗</div><h3>AUTOMOTIVE MODELING</h3><p>Precise vehicle and concept models with studio lighting and realistic metallic shaders.</p></div>
+ </div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+ <h2 class="sec-title">Show<b>case</b></h2>
+ <p class="sub">Select a category, then open any project to see the full breakdown.</p>
+ <div class="filters" id="filters"></div>
+ <div class="cards" id="cards"></div>
+ <div class="center"><a class="btn" href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener">View Full Gallery on ArtStation</a></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2 class="sec-title">About <b>Me</b></h2>
+  <p><strong>Hello, I'm Vishudh Chandarana.</strong></p>
+  <p>I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D environments, and high-detail automotive modeling. Powered by <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets with clean geometry, optimized topology, and photorealistic PBR materials.</p>
+  <p>Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism.</p>
+  <div class="tags"><span>Autodesk Maya</span><span>Blender</span><span>3D Environments</span><span>Hard Surface Props</span><span>Automotive Modeling</span><span>PBR Texturing</span><span>Lighting &amp; Rendering</span></div>
+ </div>
+ <div class="photo"><img src="images/profile.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove();this.parentNode.innerHTML='VISHUDH<br>CHANDARANA'"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2 class="sec-title">Let's <b>Connect</b></h2>
+ <p class="sub">Interested in collaborating or hiring for freelance work?</p>
+ <a class="mail" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a><br>
+ <a class="btn" href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener">LinkedIn</a>
+ <a class="btn" href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener">ArtStation</a>
+ <a class="btn" href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener">Instagram</a>
+</div></section>
+<footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
+
+<!-- PROJECT PAGE VIEW (Opens when a card is clicked) -->
+<div id="project"></div>
+
+<script>
+/* =====================================================================
+   EDIT YOUR ARTWORKS HERE:
+   - img: "images/yourfile.jpg"
+   - video: "videos/yourfile.mp4"
+   ===================================================================== */
+const PROJECTS = [
+{
+ id:"sci-fi-environment", cat:"3D Environment", title:"Sci-Fi Environment",
+ cover:"", color:"linear-gradient(135deg,#0b2a4a,#0090b0)",
+ intro:"A moody futuristic corridor built around one idea: scale and silence. Detailed 3D scene built in Autodesk Maya.",
+ facts:{Software:"Maya, Blender", Render:"Cycles", Duration:"3 weeks", Year:"2026"},
+ blocks:[
+  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"This is the hero shot. Explaining spatial lighting, atmosphere, and volumetric fog composition.\n\nCrafted with photorealistic PBR shading and custom environmental modules."},
+  {type:"wire", layout:"split", title:"Wireframe & Ambient Occlusion", img:"", video:"", text:"Clean quad mesh flow and polycount distribution. Optimized geometry constructed in Autodesk Maya."},
+  {type:"ref", layout:"rev", title:"Reference & Inspiration", img:"", video:"", text:"Industrial concept art reference and spatial architecture studies."},
+  {type:"anim", layout:"full", title:"Camera Animation", img:"", video:"", text:"Smooth cinematic camera movement highlighting scene depth and volumetric lighting."},
+  {type:"breakdown", layout:"split", title:"Breakdown", img:"", video:"", text:"Step-by-step production pipeline: blockout, Maya asset modeling, PBR texturing, lighting, and compositing."}
+ ]
+},
+{
+ id:"hard-surface-prop", cat:"Prop & Asset", title:"Hard Surface Prop",
+ cover:"", color:"linear-gradient(135deg,#2a0f5a,#7448d8)",
+ intro:"A detailed hard-surface prop modeled with clean topology and fully textured with PBR materials.",
+ facts:{Software:"Maya, Substance, Blender", Polycount:"24k tris", Duration:"2 weeks", Year:"2026"},
+ blocks:[
+  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"High-detail hero prop detailing paneling, mechanical joints, and surface wear."},
+  {type:"wire", layout:"split", title:"Wireframe", img:"", video:"", text:"Clean bevel topology, edge loop preservation, and baking optimization."},
+  {type:"breakdown", layout:"rev", title:"Breakdown", img:"", video:"", text:"High-poly sculpt, low-poly retopology, normal baking, and texturing stages."}
+ ]
+},
+{
+ id:"vehicle-concept-model", cat:"Automotive", title:"Vehicle & Concept Model",
+ cover:"", color:"linear-gradient(135deg,#5a1030,#e0407a)",
+ intro:"A concept vehicle focused on surface curvature quality, reflections, and studio lighting setups.",
+ facts:{Software:"Maya, Blender", Render:"Cycles", Duration:"4 weeks", Year:"2026"},
+ blocks:[
+  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Hero automotive angle demonstrating multi-layer metallic shaders and realistic glass refractions."},
+  {type:"ref", layout:"split", title:"Reference", img:"", video:"", text:"Aerodynamic body blueprints and luxury sports car concept references."},
+  {type:"wire", layout:"rev", title:"Wireframe", img:"", video:"", text:"Surface flow curvature and precise panel gap topology modeled in Autodesk Maya."},
+  {type:"anim", layout:"full", title:"Turntable", img:"", video:"", text:"360° studio lighting turntable showcasing metallic paint reflections."}
+ ]
+},
+{
+ id:"surreal-environment", cat:"3D Environment", title:"Surreal Environment",
+ cover:"", color:"linear-gradient(135deg,#0c4a34,#25b585)",
+ intro:"A dreamlike world where impossible geometry meets realistic lighting.",
+ facts:{Software:"Blender, Maya", Render:"Cycles", Duration:"2 weeks", Year:"2026"},
+ blocks:[
+  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Exploring atmospheric contrast, light refraction, and surreal spatial aesthetics."},
+  {type:"breakdown", layout:"split", title:"Breakdown", img:"", video:"", text:"Environment assembly from modular assets to final composition."}
+ ]
+},
+{
+ id:"game-ready-asset", cat:"Prop & Asset", title:"Game-Ready Asset",
+ cover:"", color:"linear-gradient(135deg,#5a3010,#d98230)",
+ intro:"An optimized hard-surface asset prepared for real-time game engines.",
+ facts:{Software:"Maya, Substance", Engine:"Unreal / Marmoset", Duration:"1 week", Year:"2026"},
+ blocks:[
+  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Real-time Marmoset toolbag render showing PBR material roughness and normal details."},
+  {type:"wire", layout:"split", title:"Wireframe & UVs", img:"", video:"", text:"Optimized UV unwrap layout and texel density distribution."},
+  {type:"ref", layout:"rev", title:"Reference", img:"", video:"", text:"Hard-surface prop reference photos."}
+ ]
+}
+];
+
+const LABELS={render:"Final Render",wire:"Wireframe / AO",ref:"Reference",anim:"Camera Animation",breakdown:"Breakdown Video"};
+const $=s=>document.querySelector(s), cats=["All Works",...new Set(PROJECTS.map(p=>p.cat))];
+let current="All Works";
+
+function drawFilters(){
+ $("#filters").innerHTML=cats.map(c=>`<button class="${c===current?"on":""}" data-c="${c}">${c}</button>`).join("");
+ $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=b.dataset.c;drawFilters();drawCards()});
+}
+function drawCards(){
+ const list=PROJECTS.filter(p=>current==="All Works"||p.cat===current);
+ $("#cards").innerHTML=list.map((p,i)=>`
+  <div class="card" style="animation-delay:${i*70}ms" data-id="${p.id}">
+   <div class="bg" style="background:${p.cover?`url('${p.cover}') center/cover`:p.color}"></div>
+   <div class="play">▶</div>
+   <div class="meta"><small>${p.cat}</small><h3>${p.title}</h3></div>
+  </div>`).join("");
+ $("#cards").querySelectorAll(".card").forEach(c=>c.onclick=()=>{location.hash=c.dataset.id});
+}
+
+function media(b,p){
+ if(b.video) return `<video controls playsinline preload="metadata" src="${b.video}"></video>`;
+ if(b.img) return `<img src="${b.img}" alt="${b.title}" loading="lazy">`;
+ return `<div class="ph ${b.type==="wire"?"wire":""}" style="background-color:#111;background-image:${b.type==="wire"?"":p.color}">${b.type==="wire"?`<span>${LABELS[b.type]} · dummy</span>`:`<span>${LABELS[b.type]} · dummy</span>`}</div>`;
+}
+
+function openProject(id){
+ const i=PROJECTS.findIndex(p=>p.id===id); if(i<0)return closeProject(true);
+ const p=PROJECTS[i], prev=PROJECTS[(i+PROJECTS.length-1)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length];
+ const blocks=p.blocks.map(b=>{
+  const text=`<div class="tx"><div class="lbl">${LABELS[b.type]}</div><h2>${b.title}</h2>${b.text.split("\n\n").map(t=>`<p>${t}</p>`).join("")}</div>`;
+  const m=`<div class="media">${media(b,p)}</div>`;
+  const lay=b.layout||"full";
+  return `<div class="blk ${lay==="full"?"full":"split "+(lay==="rev"?"rev":"")}">${m}${text}</div>`;
+ }).join("");
+ $("#project").innerHTML=`
+  <div class="ptop"><div class="wrap"><button class="back" id="back">← Back to Showcase</button><span class="logo">VISHUDH<span>.</span></span></div></div>
+  <div class="wrap">
+   <div class="phero"><small>${p.cat}</small><h1>${p.title}</h1><p>${p.intro}</p>
+    <div class="facts">${Object.entries(p.facts).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div>
+   ${blocks}
+   <div class="pnav"><button data-id="${prev.id}"><small>← Previous</small>${prev.title}</button><button data-id="${next.id}"><small>Next →</small>${next.title}</button></div>
+  </div>`;
+ const el=$("#project"); el.classList.add("open"); el.scrollTop=0; document.body.style.overflow="hidden";
+ $("#back").onclick=()=>closeProject();
+ el.querySelectorAll(".pnav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+ document.title=p.title+" | Vishudh Chandarana";
+}
+
+function closeProject(force){
+ $("#project").classList.remove("open"); document.body.style.overflow="";
+ $("#project").querySelectorAll("video").forEach(v=>v.pause());
+ document.title="Vishudh Chandarana | 3D Artist Portfolio";
+ if(location.hash && PROJECTS.some(p=>p.id===location.hash.slice(1))) location.hash="portfolio";
+}
+
+function route(){
+ const h=location.hash.slice(1);
+ PROJECTS.some(p=>p.id===h) ? openProject(h) : ($("#project").classList.contains("open")&&closeProject());
+}
+
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#project").classList.contains("open"))closeProject()});
+
+$("#burger").onclick=()=>$("#menu").classList.toggle("show");
+$("#menu").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("show"));
+
+drawFilters();drawCards();route();
+</script>
+</body>
+</html>

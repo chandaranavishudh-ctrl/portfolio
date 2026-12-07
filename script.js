@@ -25,7 +25,7 @@ const material = new THREE.MeshBasicMaterial({
 const torusKnot = new THREE.Mesh(geometry, material);
 scene.add(torusKnot);
 
-// Mouse Movement Effect
+// Mouse Movement Interaction
 let mouseX = 0;
 let mouseY = 0;
 
@@ -95,4 +95,26 @@ hamburger.addEventListener('click', () => {
     navLinks.style.background = '#0b0d14';
     navLinks.style.padding = '1.5rem';
   }
+});
+
+// 4. Scroll Reveal & Linear Wipe Observer Animations
+const revealElements = document.querySelectorAll('.reveal-scroll, .reveal-wipe');
+
+const observerOptions = {
+  root: null,
+  threshold: 0.15,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active-reveal');
+      observer.unobserve(entry.target); // Trigger animation once
+    }
+  });
+}, observerOptions);
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
 });

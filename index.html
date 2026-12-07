@@ -1,307 +1,419 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vishudh Chandarana | 3D Artist Portfolio</title>
-<meta name="description" content="Vishudh Chandarana – 3D Artist specializing in Autodesk Maya & Blender, 3D environments, hard-surface props and automotive modeling.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07070d;--card:#0e0e18;--line:#1d1d2b;--txt:#e9e9f2;--mut:#8c8ca3;--cy:#00e1ff;--bl:#3b82ff;--pu:#7c4dff}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 70% 60%,#fff6 50%,transparent),radial-gradient(1px 1px at 40% 80%,#fff5 50%,transparent),radial-gradient(1px 1px at 85% 15%,#fff7 50%,transparent);background-size:340px 340px}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-h1,h2,h3,.logo{font-family:Orbitron,sans-serif}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#07070dd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.logo{font-weight:900;letter-spacing:3px}.logo span{color:var(--cy)}
-nav ul{display:flex;gap:30px;list-style:none}
-nav ul a{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding-bottom:4px;border-bottom:2px solid transparent;transition:.2s}
-nav ul a:hover{color:var(--txt);border-color:var(--cy)}
-#burger{display:none;background:none;border:0;color:var(--txt);font-size:1.5rem;cursor:pointer}
-section{padding:100px 0}
-.sec-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;margin-bottom:12px}
-.sec-title b{color:var(--cy)}
-.sub{color:var(--mut);margin-bottom:34px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vishudh Chandarana | 3D Artist Portfolio</title>
+  <meta name="description" content="Vishudh Chandarana – 3D Artist & Digital Creator specializing in Autodesk Maya & Blender, 3D environments, hard-surface props and automotive modeling." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307070d'/><text x='50' y='68' font-size='60' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2300e5ff'>V</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
 
-/* HERO SECTION */
-#home{min-height:100vh;display:flex;align-items:center;padding-top:80px}
-.eyebrow{color:var(--cy);letter-spacing:4px;font-size:.8rem;text-transform:uppercase;margin-bottom:16px}
-#home h1{font-size:clamp(2.4rem,8vw,5.6rem);font-weight:900;line-height:1.05;margin-bottom:18px}
-#home h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
-#home p{color:var(--mut);max-width:620px;margin-bottom:30px}
-.btn{display:inline-block;padding:13px 28px;border-radius:40px;font-weight:600;font-size:.9rem;border:1px solid var(--cy);color:var(--cy);margin:0 10px 10px 0;transition:.2s;cursor:pointer;background:none;font-family:inherit}
-.btn:hover{background:var(--cy);color:#000}
-.btn.fill{background:linear-gradient(90deg,var(--cy),var(--bl));color:#001;border:0}
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg-2: #0e0e1a;
+      --text: #eaeaf5;
+      --muted: #9a9ab5;
+      --accent: #00e5ff;
+      --accent-2: #8a5cff;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-/* EXPERTISE SECTION */
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;transition:.25s}
-.box:hover{transform:translateY(-6px);border-color:var(--cy)}
-.box .ic{font-size:2rem;margin-bottom:12px}.box h3{font-size:1rem;letter-spacing:2px;margin-bottom:8px}.box p{color:var(--mut);font-size:.92rem}
+    /* 3D canvas sits behind everything */
+    #bg-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    main, footer, header { position: relative; z-index: 1; }
 
-/* SHOWCASE FILTERS & CARDS */
-.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
-.filters button{background:none;border:1px solid var(--line);color:var(--mut);padding:10px 24px;border-radius:30px;font:500 .82rem Inter;letter-spacing:1px;cursor:pointer;transition:.2s}
-.filters button:hover{color:var(--txt);border-color:var(--cy)}
-.filters button.on{background:linear-gradient(90deg,var(--cy),var(--bl));color:#001;border-color:transparent}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
-.card{position:relative;aspect-ratio:1.6/1;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:.3s;animation:pop .45s both}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 40px #0009}
-.card .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:.5s}
-.card:hover .bg{transform:scale(1.08)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#05050bf2)}
-.card .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);z-index:2;width:56px;height:56px;border-radius:50%;background:#ffffff2e;border:1px solid #ffffff55;display:grid;place-items:center;transition:.3s}
-.card:hover .play{background:var(--cy);color:#000;transform:translate(-50%,-70%) scale(1.15)}
-.card .meta{position:absolute;left:20px;right:20px;bottom:16px;z-index:2}
-.card small{display:block;color:var(--cy);letter-spacing:3px;font-size:.66rem;text-transform:uppercase}
-.card h3{font-size:1rem;margin-top:2px}
-@keyframes pop{from{opacity:0;transform:translateY(20px)}}
-.center{text-align:center;margin-top:44px}
+    /* ---------- NAVIGATION ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6%;
+      background: rgba(7, 7, 13, 0.6);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900; letter-spacing: 3px;
+      color: var(--text); text-decoration: none; font-size: 1.2rem;
+    }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 34px; list-style: none; }
+    nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+      transition: color .3s; position: relative; padding: 4px 0;
+    }
+    nav a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width .3s;
+    }
+    nav a:hover, nav a.active { color: var(--text); }
+    nav a:hover::after, nav a.active::after { width: 100%; }
 
-/* ABOUT & CONTACT */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
-.about p{color:var(--mut);margin-bottom:16px}.about strong{color:var(--txt)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.tags span{border:1px solid var(--line);background:var(--card);padding:6px 16px;border-radius:20px;font-size:.8rem;color:var(--cy)}
-.photo{aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,#0b3a52,#3a1a7a);display:grid;place-items:center;font-family:Orbitron;font-weight:900;letter-spacing:4px;text-align:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-#contact{text-align:center}
-.mail{display:inline-block;font-size:clamp(1rem,3vw,1.6rem);color:var(--cy);margin:10px 0 28px;font-family:Orbitron}
-footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mut);font-size:.8rem}
+    .menu-btn {
+      display: none; background: none; border: 0;
+      color: var(--text); font-size: 1.8rem; cursor: pointer;
+    }
 
-/* FULL-SCREEN PROJECT POST PAGE */
-#project{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
-#project.open{display:block;animation:pop .35s both}
-.ptop{position:sticky;top:0;z-index:5;background:#07070de6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.ptop .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.back{background:none;border:1px solid var(--line);color:var(--txt);padding:8px 20px;border-radius:30px;cursor:pointer;font:500 .85rem Inter;transition:.2s}
-.back:hover{border-color:var(--cy);color:var(--cy)}
-.phero{padding:60px 0 30px}
-.phero small{color:var(--cy);letter-spacing:4px;text-transform:uppercase;font-size:.75rem}
-.phero h1{font-size:clamp(2rem,6vw,4rem);font-weight:900;margin:8px 0 14px;line-height:1.1}
-.phero p{color:var(--mut);max-width:720px}
-.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:28px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts div span{display:block;color:var(--mut);font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
-.facts div b{font-weight:500}
-.blk{padding:46px 0;animation:pop .6s both}
-.blk .lbl{color:var(--cy);letter-spacing:3px;font-size:.72rem;text-transform:uppercase;margin-bottom:6px}
-.blk h2{font-size:clamp(1.3rem,3vw,1.9rem);margin-bottom:12px}
-.blk .tx p{color:var(--mut);margin-bottom:12px}
-.blk.full .tx{max-width:760px;margin-top:22px}
-.blk.split{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:center}
-.blk.split.rev{grid-template-columns:1fr 1.4fr}.blk.split.rev .media{order:2}
-.media{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.media img,.media video{display:block;width:100%;height:auto}
-.ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:#ffffffb3;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;position:relative;background-size:cover}
-.ph.wire{background-image:repeating-linear-gradient(0deg,#ffffff14 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 22px)}
-.pnav{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:50px 0 80px}
-.pnav button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--txt);cursor:pointer;text-align:left;font-family:inherit;transition:.2s}
-.pnav button:hover{border-color:var(--cy)}.pnav button:last-child{text-align:right}
-.pnav small{color:var(--mut);display:block;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
-@media(max-width:820px){
- nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
- nav ul.show{display:flex}#burger{display:block}
- .about,.blk.split,.blk.split.rev{grid-template-columns:1fr}.blk.split.rev .media{order:0}
- section{padding:70px 0}
-}
-</style>
+    /* ---------- SECTIONS ---------- */
+    section { padding: 110px 6%; min-height: 100vh; }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+
+    /* HERO */
+    #home {
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: flex-start; min-height: 100vh;
+    }
+    .hero-tag {
+      color: var(--accent); letter-spacing: 6px; font-size: .85rem;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    #home h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 7.5vw, 5.5rem);
+      line-height: 1.05; font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--accent) 60%, var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      margin-top: 20px; font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+      letter-spacing: 2px; color: var(--text); font-weight: 600;
+    }
+    .hero-desc {
+      margin-top: 12px; max-width: 560px; color: var(--muted);
+      font-size: clamp(.92rem, 1.4vw, 1.05rem);
+    }
+    .btn-row { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 34px; border-radius: 50px; text-decoration: none;
+      font-weight: 600; letter-spacing: 1px; font-size: .9rem;
+      transition: transform .3s, box-shadow .3s, background .3s;
+      cursor: pointer; font-family: inherit; display: inline-block;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #05050a; border: 0;
+    }
+    .btn-primary:hover { box-shadow: 0 10px 30px rgba(0, 229, 255, .35); }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+    .btn-outline:hover { background: rgba(0, 229, 255, .1); }
+    .scroll-hint {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      color: var(--muted); font-size: .75rem; letter-spacing: 3px;
+    }
+
+    /* EXPERTISE */
+    .grid-3 {
+      display: grid; gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 34px 28px;
+      backdrop-filter: blur(8px);
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 40px rgba(0, 229, 255, .12);
+    }
+    .card .icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    /* PORTFOLIO */
+    .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn {
+      padding: 10px 24px; border-radius: 50px; cursor: pointer;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border); font-family: inherit;
+      font-size: .85rem; letter-spacing: 1px;
+      transition: all .3s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #05050a; border-color: transparent; font-weight: 600;
+    }
+
+    .work-card {
+      position: relative; overflow: hidden; border-radius: 18px;
+      aspect-ratio: 16 / 10; border: 1px solid var(--border);
+      display: flex; align-items: flex-end; text-decoration: none; color: var(--text);
+      background: var(--g, linear-gradient(135deg, var(--bg-2), #1a1233));
+      transition: transform .4s, border-color .4s, opacity .4s;
+      cursor: pointer;
+    }
+    .work-card:hover { transform: scale(1.03); border-color: var(--accent); }
+
+    /* dummy grid pattern + play button */
+    .work-card::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+    .play {
+      position: absolute; top: 42%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .35);
+      backdrop-filter: blur(6px);
+      font-size: 1.3rem;
+      transition: transform .4s, background .4s;
+      z-index: 2;
+    }
+    .work-card:hover .play { transform: translate(-50%, -50%) scale(1.15); background: rgba(0, 229, 255, .35); color: #000; }
+
+    .work-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .6s; z-index: 1;
+    }
+    .work-card:hover img { transform: scale(1.08); }
+    .work-card .overlay {
+      position: relative; z-index: 2;
+      width: 100%; padding: 22px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+    }
+    .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; text-transform: uppercase; }
+    .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
+    .center { text-align: center; margin-top: 50px; }
+
+    /* ABOUT */
+    .about-wrap { display: grid; gap: 50px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-text p strong { color: var(--text); }
+    .about-visual {
+      position: relative; overflow: hidden;
+      aspect-ratio: 1; border-radius: 24px; border: 1px solid var(--border);
+      background: radial-gradient(circle at 30% 30%, rgba(0, 229, 255, .25), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(138, 92, 255, .3), transparent 60%),
+                  var(--bg-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', sans-serif; color: var(--muted); letter-spacing: 3px;
+      text-align: center; padding: 20px;
+    }
+    .about-visual img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .skills span {
+      padding: 8px 18px; border-radius: 50px; font-size: .8rem; letter-spacing: 1px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: border-color .3s, color .3s;
+    }
+    .skills span:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* CONTACT */
+    #contact { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .big-mail {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(1rem, 3.6vw, 2.2rem);
+      color: var(--text); text-decoration: none; margin: 20px 0 40px;
+      border-bottom: 2px solid var(--accent); padding-bottom: 6px;
+      transition: color .3s; word-break: break-all;
+    }
+    .big-mail:hover { color: var(--accent); }
+    .socials { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+
+    footer {
+      text-align: center; padding: 30px; color: var(--muted);
+      font-size: .8rem; border-top: 1px solid var(--border);
+      background: rgba(7, 7, 13, .8);
+    }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ---------- FULL-SCREEN PROJECT BREAKDOWN PAGE ---------- */
+    #project {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top,0px);
+    }
+    #project.open { display: block; animation: pop .35s both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ptop {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 7, 13, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 14px 6%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .back-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 22px; border-radius: 50px; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    
+    .pwrap { max-width: 1240px; margin: 0 auto; padding: 40px 6% 80px; }
+    .phero { margin-bottom: 40px; }
+    .phero small { color: var(--accent); font-family: 'Orbitron', sans-serif; letter-spacing: 4px; text-transform: uppercase; font-size: .75rem; }
+    .phero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; margin: 8px 0 14px; line-height: 1.1; }
+    .phero p { color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+    
+    .facts { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 28px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .facts div span { display: block; color: var(--muted); font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .facts div b { font-weight: 500; color: var(--text); font-size: 0.95rem; }
+    
+    .blk { padding: 46px 0; animation: pop .6s both; }
+    .blk .lbl { color: var(--accent); font-family: 'Orbitron', sans-serif; letter-spacing: 3px; font-size: .72rem; text-transform: uppercase; margin-bottom: 6px; }
+    .blk h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.3rem, 3vw, 1.9rem); margin-bottom: 12px; }
+    .blk .tx p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; line-height: 1.7; }
+    .blk.full .tx { max-width: 760px; margin-top: 22px; }
+    .blk.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center; }
+    .blk.split.rev { grid-template-columns: 1fr 1.4fr; }
+    .blk.split.rev .media { order: 2; }
+    
+    .media { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+    .media img, .media video { display: block; width: 100%; height: auto; }
+    .ph { aspect-ratio: 16/9; display: grid; place-items: center; text-align: center; color: rgba(255,255,255,0.7); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; position: relative; font-family: 'Orbitron', sans-serif; }
+    .ph.wire { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 22px); }
+    
+    .pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 50px 0 80px; }
+    .pnav button { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; color: var(--text); cursor: pointer; text-align: left; font-family: inherit; transition: .2s; }
+    .pnav button:hover { border-color: var(--accent); }
+    .pnav button:last-child { text-align: right; }
+    .pnav small { color: var(--muted); display: block; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(7, 7, 13, .97);
+        max-height: 0; overflow: hidden; transition: max-height .4s;
+      }
+      nav.open { max-height: 400px; border-bottom: 1px solid var(--border); }
+      nav ul { flex-direction: column; gap: 0; padding: 10px 6%; }
+      nav li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+      .about-wrap { grid-template-columns: 1fr; }
+      .blk.split, .blk.split.rev { grid-template-columns: 1fr; }
+      .blk.split.rev .media { order: 0; }
+    }
+  </style>
 </head>
+
 <body>
+  <!-- 3D BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
 
-<nav><div class="wrap">
- <a href="#home" class="logo">VISHUDH<span>.</span></a>
- <button id="burger" aria-label="Menu">☰</button>
- <ul id="menu">
-  <li><a href="#home">Home</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
- </ul>
-</div></nav>
+  <!-- ============ NAVIGATION ============ -->
+  <header>
+    <a href="#home" class="logo">VISHUDH<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<section id="home"><div class="wrap">
- <div class="eyebrow">3D Artist &amp; Digital Creator</div>
- <h1>VISHUDH<br><em>CHANDARANA</em></h1>
- <p>Crafting Digital Dimensions &amp; 3D Worlds. Specializing in Autodesk Maya &amp; Blender 3D modeling, surreal environment creation, hard-surface assets, and automotive visual design.</p>
- <a class="btn fill" href="#portfolio">Explore Portfolio</a><a class="btn" href="#contact">Let's Connect</a>
-</div></section>
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="home">
+      <p class="hero-tag">3D Artist &amp; Digital Creator</p>
+      <h1>VISHUDH<br />CHANDARANA</h1>
+      <p class="hero-role">Crafting Digital Dimensions &amp; 3D Worlds</p>
+      <p class="hero-desc">
+        Specializing in Autodesk Maya &amp; Blender 3D modeling, surreal environment creation,
+        hard-surface assets, and automotive visual design.
+      </p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn btn-primary">Explore Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+      <div class="scroll-hint">SCROLL ↓</div>
+    </section>
 
-<section id="expertise"><div class="wrap">
- <h2 class="sec-title">What I <b>Create</b></h2>
- <p class="sub">Clean geometry, optimized topology and photorealistic PBR materials.</p>
- <div class="grid3">
-  <div class="box"><div class="ic">🌌</div><h3>3D ENVIRONMENTS</h3><p>Immersive sci-fi worlds with atmospheric lighting, volumetric shaders and modular assets.</p></div>
-  <div class="box"><div class="ic">🛠️</div><h3>HARD SURFACE PROPS</h3><p>High-detail props with clean topology, PBR texturing and game-ready optimization.</p></div>
-  <div class="box"><div class="ic">🚗</div><h3>AUTOMOTIVE MODELING</h3><p>Precise vehicle and concept models with studio lighting and realistic metallic shaders.</p></div>
- </div>
-</div></section>
+    <!-- ============ EXPERTISE ============ -->
+    <section id="expertise">
+      <h2 class="section-title reveal">What I <span>Create</span></h2>
+      <p class="section-sub reveal">
+        From futuristic sci-fi scenes to detailed vehicle designs, I build complex digital assets
+        with clean geometry, optimized topology and photorealistic PBR materials.
+      </p>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="icon">🌌</div>
+          <h3>3D ENVIRONMENTS</h3>
+          <p>Immersive sci-fi worlds with atmospheric lighting, volumetric shaders and modular assets.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🛠️</div>
+          <h3>HARD SURFACE PROPS</h3>
+          <p>High-detail props with clean topology, PBR texturing and game-ready optimization.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🚗</div>
+          <h3>AUTOMOTIVE MODELING</h3>
+          <p>Precise vehicle and concept models with studio lighting and realistic metallic shaders.</p>
+        </div>
+      </div>
+    </section>
 
-<section id="portfolio"><div class="wrap">
- <h2 class="sec-title">Show<b>case</b></h2>
- <p class="sub">Select a category, then open any project to see the full breakdown.</p>
- <div class="filters" id="filters"></div>
- <div class="cards" id="cards"></div>
- <div class="center"><a class="btn" href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener">View Full Gallery on ArtStation</a></div>
-</div></section>
+    <!-- ============ PORTFOLIO ============ -->
+    <section id="portfolio">
+      <h2 class="section-title reveal">Show<span>case</span></h2>
+      <p class="section-sub reveal">Select a category, then open any project to see the full breakdown.</p>
 
-<section id="about"><div class="wrap about">
- <div>
-  <h2 class="sec-title">About <b>Me</b></h2>
-  <p><strong>Hello, I'm Vishudh Chandarana.</strong></p>
-  <p>I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D environments, and high-detail automotive modeling. Powered by <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets with clean geometry, optimized topology, and photorealistic PBR materials.</p>
-  <p>Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism.</p>
-  <div class="tags"><span>Autodesk Maya</span><span>Blender</span><span>3D Environments</span><span>Hard Surface Props</span><span>Automotive Modeling</span><span>PBR Texturing</span><span>Lighting &amp; Rendering</span></div>
- </div>
- <div class="photo"><img src="images/profile.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove();this.parentNode.innerHTML='VISHUDH<br>CHANDARANA'"></div>
-</div></section>
+      <div class="filters reveal" id="filters"></div>
+      <div class="grid-3" id="workGrid"></div>
 
-<section id="contact"><div class="wrap">
- <h2 class="sec-title">Let's <b>Connect</b></h2>
- <p class="sub">Interested in collaborating or hiring for freelance work?</p>
- <a class="mail" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a><br>
- <a class="btn" href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener">LinkedIn</a>
- <a class="btn" href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener">ArtStation</a>
- <a class="btn" href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener">Instagram</a>
-</div></section>
-<footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
+      <div class="center reveal">
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">View Full Gallery on ArtStation</a>
+      </div>
+    </section>
 
-<!-- PROJECT PAGE VIEW (Opens when a card is clicked) -->
-<div id="project"></div>
-
-<script>
-/* =====================================================================
-   EDIT YOUR ARTWORKS HERE:
-   - img: "images/yourfile.jpg"
-   - video: "videos/yourfile.mp4"
-   ===================================================================== */
-const PROJECTS = [
-{
- id:"sci-fi-environment", cat:"3D Environment", title:"Sci-Fi Environment",
- cover:"", color:"linear-gradient(135deg,#0b2a4a,#0090b0)",
- intro:"A moody futuristic corridor built around one idea: scale and silence. Detailed 3D scene built in Autodesk Maya.",
- facts:{Software:"Maya, Blender", Render:"Cycles", Duration:"3 weeks", Year:"2026"},
- blocks:[
-  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"This is the hero shot. Explaining spatial lighting, atmosphere, and volumetric fog composition.\n\nCrafted with photorealistic PBR shading and custom environmental modules."},
-  {type:"wire", layout:"split", title:"Wireframe & Ambient Occlusion", img:"", video:"", text:"Clean quad mesh flow and polycount distribution. Optimized geometry constructed in Autodesk Maya."},
-  {type:"ref", layout:"rev", title:"Reference & Inspiration", img:"", video:"", text:"Industrial concept art reference and spatial architecture studies."},
-  {type:"anim", layout:"full", title:"Camera Animation", img:"", video:"", text:"Smooth cinematic camera movement highlighting scene depth and volumetric lighting."},
-  {type:"breakdown", layout:"split", title:"Breakdown", img:"", video:"", text:"Step-by-step production pipeline: blockout, Maya asset modeling, PBR texturing, lighting, and compositing."}
- ]
-},
-{
- id:"hard-surface-prop", cat:"Prop & Asset", title:"Hard Surface Prop",
- cover:"", color:"linear-gradient(135deg,#2a0f5a,#7448d8)",
- intro:"A detailed hard-surface prop modeled with clean topology and fully textured with PBR materials.",
- facts:{Software:"Maya, Substance, Blender", Polycount:"24k tris", Duration:"2 weeks", Year:"2026"},
- blocks:[
-  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"High-detail hero prop detailing paneling, mechanical joints, and surface wear."},
-  {type:"wire", layout:"split", title:"Wireframe", img:"", video:"", text:"Clean bevel topology, edge loop preservation, and baking optimization."},
-  {type:"breakdown", layout:"rev", title:"Breakdown", img:"", video:"", text:"High-poly sculpt, low-poly retopology, normal baking, and texturing stages."}
- ]
-},
-{
- id:"vehicle-concept-model", cat:"Automotive", title:"Vehicle & Concept Model",
- cover:"", color:"linear-gradient(135deg,#5a1030,#e0407a)",
- intro:"A concept vehicle focused on surface curvature quality, reflections, and studio lighting setups.",
- facts:{Software:"Maya, Blender", Render:"Cycles", Duration:"4 weeks", Year:"2026"},
- blocks:[
-  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Hero automotive angle demonstrating multi-layer metallic shaders and realistic glass refractions."},
-  {type:"ref", layout:"split", title:"Reference", img:"", video:"", text:"Aerodynamic body blueprints and luxury sports car concept references."},
-  {type:"wire", layout:"rev", title:"Wireframe", img:"", video:"", text:"Surface flow curvature and precise panel gap topology modeled in Autodesk Maya."},
-  {type:"anim", layout:"full", title:"Turntable", img:"", video:"", text:"360° studio lighting turntable showcasing metallic paint reflections."}
- ]
-},
-{
- id:"surreal-environment", cat:"3D Environment", title:"Surreal Environment",
- cover:"", color:"linear-gradient(135deg,#0c4a34,#25b585)",
- intro:"A dreamlike world where impossible geometry meets realistic lighting.",
- facts:{Software:"Blender, Maya", Render:"Cycles", Duration:"2 weeks", Year:"2026"},
- blocks:[
-  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Exploring atmospheric contrast, light refraction, and surreal spatial aesthetics."},
-  {type:"breakdown", layout:"split", title:"Breakdown", img:"", video:"", text:"Environment assembly from modular assets to final composition."}
- ]
-},
-{
- id:"game-ready-asset", cat:"Prop & Asset", title:"Game-Ready Asset",
- cover:"", color:"linear-gradient(135deg,#5a3010,#d98230)",
- intro:"An optimized hard-surface asset prepared for real-time game engines.",
- facts:{Software:"Maya, Substance", Engine:"Unreal / Marmoset", Duration:"1 week", Year:"2026"},
- blocks:[
-  {type:"render", layout:"full", title:"Final Render", img:"", video:"", text:"Real-time Marmoset toolbag render showing PBR material roughness and normal details."},
-  {type:"wire", layout:"split", title:"Wireframe & UVs", img:"", video:"", text:"Optimized UV unwrap layout and texel density distribution."},
-  {type:"ref", layout:"rev", title:"Reference", img:"", video:"", text:"Hard-surface prop reference photos."}
- ]
-}
-];
-
-const LABELS={render:"Final Render",wire:"Wireframe / AO",ref:"Reference",anim:"Camera Animation",breakdown:"Breakdown Video"};
-const $=s=>document.querySelector(s), cats=["All Works",...new Set(PROJECTS.map(p=>p.cat))];
-let current="All Works";
-
-function drawFilters(){
- $("#filters").innerHTML=cats.map(c=>`<button class="${c===current?"on":""}" data-c="${c}">${c}</button>`).join("");
- $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=b.dataset.c;drawFilters();drawCards()});
-}
-function drawCards(){
- const list=PROJECTS.filter(p=>current==="All Works"||p.cat===current);
- $("#cards").innerHTML=list.map((p,i)=>`
-  <div class="card" style="animation-delay:${i*70}ms" data-id="${p.id}">
-   <div class="bg" style="background:${p.cover?`url('${p.cover}') center/cover`:p.color}"></div>
-   <div class="play">▶</div>
-   <div class="meta"><small>${p.cat}</small><h3>${p.title}</h3></div>
-  </div>`).join("");
- $("#cards").querySelectorAll(".card").forEach(c=>c.onclick=()=>{location.hash=c.dataset.id});
-}
-
-function media(b,p){
- if(b.video) return `<video controls playsinline preload="metadata" src="${b.video}"></video>`;
- if(b.img) return `<img src="${b.img}" alt="${b.title}" loading="lazy">`;
- return `<div class="ph ${b.type==="wire"?"wire":""}" style="background-color:#111;background-image:${b.type==="wire"?"":p.color}">${b.type==="wire"?`<span>${LABELS[b.type]} · dummy</span>`:`<span>${LABELS[b.type]} · dummy</span>`}</div>`;
-}
-
-function openProject(id){
- const i=PROJECTS.findIndex(p=>p.id===id); if(i<0)return closeProject(true);
- const p=PROJECTS[i], prev=PROJECTS[(i+PROJECTS.length-1)%PROJECTS.length], next=PROJECTS[(i+1)%PROJECTS.length];
- const blocks=p.blocks.map(b=>{
-  const text=`<div class="tx"><div class="lbl">${LABELS[b.type]}</div><h2>${b.title}</h2>${b.text.split("\n\n").map(t=>`<p>${t}</p>`).join("")}</div>`;
-  const m=`<div class="media">${media(b,p)}</div>`;
-  const lay=b.layout||"full";
-  return `<div class="blk ${lay==="full"?"full":"split "+(lay==="rev"?"rev":"")}">${m}${text}</div>`;
- }).join("");
- $("#project").innerHTML=`
-  <div class="ptop"><div class="wrap"><button class="back" id="back">← Back to Showcase</button><span class="logo">VISHUDH<span>.</span></span></div></div>
-  <div class="wrap">
-   <div class="phero"><small>${p.cat}</small><h1>${p.title}</h1><p>${p.intro}</p>
-    <div class="facts">${Object.entries(p.facts).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div></div>
-   ${blocks}
-   <div class="pnav"><button data-id="${prev.id}"><small>← Previous</small>${prev.title}</button><button data-id="${next.id}"><small>Next →</small>${next.title}</button></div>
-  </div>`;
- const el=$("#project"); el.classList.add("open"); el.scrollTop=0; document.body.style.overflow="hidden";
- $("#back").onclick=()=>closeProject();
- el.querySelectorAll(".pnav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
- document.title=p.title+" | Vishudh Chandarana";
-}
-
-function closeProject(force){
- $("#project").classList.remove("open"); document.body.style.overflow="";
- $("#project").querySelectorAll("video").forEach(v=>v.pause());
- document.title="Vishudh Chandarana | 3D Artist Portfolio";
- if(location.hash && PROJECTS.some(p=>p.id===location.hash.slice(1))) location.hash="portfolio";
-}
-
-function route(){
- const h=location.hash.slice(1);
- PROJECTS.some(p=>p.id===h) ? openProject(h) : ($("#project").classList.contains("open")&&closeProject());
-}
-
-window.addEventListener("hashchange",route);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#project").classList.contains("open"))closeProject()});
-
-$("#burger").onclick=()=>$("#menu").classList.toggle("show");
-$("#menu").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("show"));
-
-drawFilters();drawCards();route();
-</script>
-</body>
-</html>
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-text">
+          <h2 class="section-title reveal">About <span>Me</span></h2>
+          <p class="reveal"><strong>Hello, I'm Vishudh Chandarana.</strong></p>
+          <p class="reveal">
+            I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D
+            environments, and high-detail automotive modeling. Powered by industry-standard software like
+            <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets
+            with clean geometry, optimized topology, and photorealistic PBR materials.
+          </p>
+          <p class="reveal">
+            Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for
+            games and cinematics, my focus is always on spatial

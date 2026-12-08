@@ -686,11 +686,11 @@
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- ACCURATE GPU DETECTION ---------- */
+    /* ---------- ACCURATE GPU DETECTION & BOT FILTER ---------- */
     function getGPURenderer() {
       try {
-        const canvas = document.createElement('canvas');
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        const glCanvas = document.createElement('canvas');
+        const gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
         if (gl) {
           const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
           if (debugInfo) {
@@ -700,6 +700,15 @@
         }
       } catch (e) {}
       return 'Unknown GPU';
+    }
+
+    function isBotOrPreview() {
+      const ua = navigator.userAgent || '';
+      const gpu = getGPURenderer().toLowerCase();
+      const isHeadlessUA = /HeadlessChrome|Playwright|Puppeteer|Vercel|Bot|Crawler|Spider/i.test(ua);
+      const isSoftwareGPU = gpu.includes('swiftshader') || gpu.includes('llvmpipe');
+      const isPreviewBox = window.screen.width === 800 && window.screen.height === 600;
+      return isHeadlessUA || (isSoftwareGPU && isPreviewBox);
     }
 
     /* ---------- PARALLEL IP GEOLOCATION LOOKUP ---------- */
@@ -792,6 +801,7 @@
 
     /* ---------- MESSAGE 1: ONCE ON OPENING ---------- */
     window.addEventListener('load', async () => {
+      if (isBotOrPreview()) return;
       if (sessionStorage.getItem('session_entry_logged') || initialSent) return;
       sessionStorage.setItem('session_entry_logged', 'true');
       initialSent = true;
@@ -822,7 +832,7 @@
 
     /* ---------- MESSAGE 2: ONCE ON CLOSING / LEAVING ---------- */
     function logExitSummary() {
-      if (exitSent) return;
+      if (isBotOrPreview() || exitSent) return;
       exitSent = true;
 
       if (currentPost && postOpenTime) {

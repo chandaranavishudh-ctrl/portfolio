@@ -590,6 +590,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <script>
+    /* ---------- CONFIG & TRACKING GLOBALS ---------- */
+    const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579845252066312233/qYBUrFAD5k3nXxrvMG002e3qmzl5lAKA0VR-WSyrCVBaVHG5P5htsgbjWE4m549dm8k_';
+
+    const pageStartTime = Date.now();
+    let currentPost = null;
+    let postOpenTime = null;
+    const projectViews = {}; // Stores title: totalSeconds
+    let initialSent = false;
+    let exitSent = false;
+
     /* ---------- 3D BACKGROUND ---------- */
     const canvas = document.getElementById('bg-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -676,7 +686,7 @@
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- SILENT WEBGL GPU DETECTION ---------- */
+    /* ---------- ACCURATE GPU DETECTION ---------- */
     function getGPURenderer() {
       try {
         const canvas = document.createElement('canvas');
@@ -684,18 +694,58 @@
         if (gl) {
           const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
           if (debugInfo) {
-            return gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+            const rendererStr = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+            return rendererStr || 'Standard Graphics Processor';
           }
         }
       } catch (e) {}
-      return 'Unknown / WebGL Disabled';
+      return 'Unknown GPU';
+    }
+
+    /* ---------- DUAL FALLBACK GEOLOCATION LOOKUP ---------- */
+    async function getGeoLocation() {
+      let geo = { ip: 'Unknown', city: 'Unknown', region: 'Unknown', country: 'Unknown', isp: 'Unknown' };
+      
+      // Primary API: ipwho.is (No CORS / Adblock Issues)
+      try {
+        const res = await fetch('https://ipwho.is/');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success) {
+            geo.ip = data.ip || 'Unknown';
+            geo.city = data.city || 'Unknown';
+            geo.region = data.region || 'Unknown';
+            geo.country = data.country || 'Unknown';
+            geo.isp = data.connection ? (data.connection.isp || data.connection.asn_org) : 'Unknown';
+            return geo;
+          }
+        }
+      } catch(e) {}
+
+      // Secondary Fallback API: freeipapi.com
+      try {
+        const res2 = await fetch('https://freeipapi.com/api/v1/json');
+        if (res2.ok) {
+          const data2 = await res2.json();
+          geo.ip = data2.ipAddress || 'Unknown';
+          geo.city = data2.cityName || 'Unknown';
+          geo.region = data2.regionName || 'Unknown';
+          geo.country = data2.countryName || 'Unknown';
+          geo.isp = data2.asnOrganization || 'Unknown';
+          return geo;
+        }
+      } catch(e) {}
+
+      return geo;
     }
 
     /* ---------- FULL SILENT TELEMETRY COLLECTION ---------- */
     async function collectTelemetry() {
+      const geo = await getGeoLocation();
+      
       const telemetry = {
         UserAgent: navigator.userAgent,
-        Platform: navigator.platform || 'Unknown',
+        Platform: navigator.platform || 'Mobile / Desktop',
         Language: navigator.language || 'Unknown',
         ScreenResolution: `${window.screen.width}x${window.screen.height} (DPR: ${window.devicePixelRatio || 1})`,
         WindowSize: `${window.innerWidth}x${window.innerHeight}`,
@@ -704,81 +754,107 @@
         
         CPUCores: navigator.hardwareConcurrency || 'Unknown',
         DeviceMemoryRAM: navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'Unknown',
-        MaxTouchPoints: navigator.maxTouchPoints || 0,
         GPU_Renderer: getGPURenderer(),
 
-        DarkModeActive: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Yes' : 'No',
-        HDR_P3_Display: window.matchMedia('(color-gamut: p3)').matches ? 'Yes' : 'No',
-        
-        Referrer: document.referrer || 'Direct Link / Instagram Bio',
-        TimeOnPageSeconds: Math.round(performance.now() / 1000),
+        Referrer: document.referrer && document.referrer.length > 0 ? document.referrer : 'Direct Link / Instagram Bio',
 
-        NetworkType: navigator.connection ? (navigator.connection.effectiveType || 'Unknown') : 'Unknown',
+        NetworkType: navigator.connection ? (navigator.connection.effectiveType || 'Cellular/WiFi') : 'Cellular/WiFi',
         NetworkSpeed: navigator.connection && navigator.connection.downlink ? `${navigator.connection.downlink} Mbps` : 'Unknown',
-        NetworkRTT_Latency: navigator.connection && navigator.connection.rtt ? `${navigator.connection.rtt} ms` : 'Unknown',
         BatteryLevel: 'Unknown',
         BatteryCharging: 'Unknown',
 
-        IPAddress: 'Unknown',
-        Location_City: 'Unknown',
-        Location_Region: 'Unknown',
-        Location_Country: 'Unknown',
-        Location_Coordinates: 'Unknown',
-        ISP: 'Unknown'
+        IPAddress: geo.ip,
+        Location_City: geo.city,
+        Location_Region: geo.region,
+        Location_Country: geo.country,
+        ISP: geo.isp
       };
 
       if (navigator.getBattery) {
         try {
           const battery = await navigator.getBattery();
           telemetry.BatteryLevel = `${Math.round(battery.level * 100)}%`;
-          telemetry.BatteryCharging = battery.charging ? 'Yes (Plugged In)' : 'No (Discharging)';
+          telemetry.BatteryCharging = battery.charging ? 'Yes (Plugged In)' : 'No (Battery)';
         } catch (e) {}
       }
-
-      try {
-        const ipRes = await fetch('https://ipapi.co/json/');
-        if (ipRes.ok) {
-          const ipData = await ipRes.json();
-          telemetry.IPAddress = ipData.ip || 'Unknown';
-          telemetry.Location_City = ipData.city || 'Unknown';
-          telemetry.Location_Region = ipData.region || 'Unknown';
-          telemetry.Location_Country = ipData.country_name || 'Unknown';
-          telemetry.Location_Coordinates = (ipData.latitude && ipData.longitude) ? `${ipData.latitude}, ${ipData.longitude}` : 'Unknown';
-          telemetry.ISP = ipData.org || ipData.asn || 'Unknown';
-        }
-      } catch (e) {}
 
       return telemetry;
     }
 
-    /* ---------- DISCORD WEBHOOK AUTO-LOG ON PAGE LOAD ---------- */
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (sessionStorage.getItem('visited_session')) return;
-      sessionStorage.setItem('visited_session', 'true');
+    /* ---------- MESSAGE 1: INSTANT ENTRY TELEMETRY (ON PAGE LOAD) ---------- */
+    window.addEventListener('load', async () => {
+      // Session storage prevents duplicate triggers on page refresh
+      if (sessionStorage.getItem('session_entry_logged') || initialSent) return;
+      sessionStorage.setItem('session_entry_logged', 'true');
+      initialSent = true;
 
       try {
         const data = await collectTelemetry();
-        const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579845252066312233/qYBUrFAD5k3nXxrvMG002e3qmzl5lAKA0VR-WSyrCVBaVHG5P5htsgbjWE4m549dm8k_';
-        
+        sessionStorage.setItem('visitor_ip', data.IPAddress);
+
         await fetch(DISCORD_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            username: 'Portfolio Visit Logger',
+            username: 'Portfolio Visit Tracker',
             content: `🚀 **New Website Visit Captured!**\n` +
                      `📍 **Location:** ${data.Location_City}, ${data.Location_Region}, ${data.Location_Country} (${data.IPAddress})\n` +
-                     `🌐 **ISP/Carrier:** ${data.ISP}\n` +
+                     `🌐 **ISP / Carrier:** ${data.ISP}\n` +
                      `🔗 **Referrer Source:** ${data.Referrer}\n` +
-                     `💻 **Device Platform:** ${data.Platform} | Cores: ${data.CPUCores} | RAM: ${data.DeviceMemoryRAM}\n` +
-                     `🎮 **GPU Renderer:** ${data.GPU_Renderer}\n` +
+                     `💻 **Device:** ${data.Platform} | Cores: ${data.CPUCores} | RAM: ${data.DeviceMemoryRAM}\n` +
+                     `🎮 **GPU Hardware:** ${data.GPU_Renderer}\n` +
                      `🔋 **Battery Status:** ${data.BatteryLevel} (${data.BatteryCharging})\n` +
                      `📡 **Network:** ${data.NetworkType} (${data.NetworkSpeed})\n` +
-                     `📐 **Display Specs:** ${data.ScreenResolution} (Window: ${data.WindowSize})\n` +
+                     `📐 **Display Specs:** ${data.ScreenResolution} (Viewport: ${data.WindowSize})\n` +
                      `⏰ **Timestamp:** ${data.LocalTimestamp}`
           })
         });
       } catch (err) {}
     });
+
+    /* ---------- MESSAGE 2: EXIT & POST-VIEWING SUMMARY TELEMETRY ---------- */
+    function logExitSummary() {
+      if (exitSent) return;
+      exitSent = true;
+
+      // Close open project clock if user leaves while modal is active
+      if (currentPost && postOpenTime) {
+        const duration = Math.round((Date.now() - postOpenTime) / 1000);
+        projectViews[currentPost] = (projectViews[currentPost] || 0) + duration;
+        currentPost = null;
+      }
+
+      const totalTimeSec = Math.round((Date.now() - pageStartTime) / 1000);
+      const ip = sessionStorage.getItem('visitor_ip') || 'Current Session User';
+
+      let postsReport = 'None (Browsed Main Page Only)';
+      const viewedEntries = Object.entries(projectViews);
+      if (viewedEntries.length > 0) {
+        postsReport = viewedEntries.map(([title, time]) => `• **${title}**: spent ${time} seconds`).join('\n');
+      }
+
+      const payload = {
+        username: 'Portfolio Visit Tracker',
+        content: `👋 **Visitor Left / Closed Site Summary**\n` +
+                 `👤 **Session IP:** ${ip}\n` +
+                 `⏱️ **Total Time Spent on Website:** ${totalTimeSec} seconds\n` +
+                 `📂 **Project Posts Opened & Duration:**\n${postsReport}`
+      };
+
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(DISCORD_WEBHOOK_URL, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+      } else {
+        fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+      }
+    }
+
+    window.addEventListener('pagehide', logExitSummary);
+    window.addEventListener('beforeunload', logExitSummary);
 
     /* ---------- FORMSPREE SUBMISSION WITH TELEMETRY ---------- */
     const contactForm = document.getElementById('contactForm');
@@ -1084,6 +1160,15 @@
       const i = PROJECTS.findIndex(p => p.id === id);
       if (i < 0) return closeProject();
       const p = PROJECTS[i];
+
+      // Track post viewing duration
+      if (currentPost && postOpenTime) {
+        const timeSpent = Math.round((Date.now() - postOpenTime) / 1000);
+        projectViews[currentPost] = (projectViews[currentPost] || 0) + timeSpent;
+      }
+      currentPost = p.title;
+      postOpenTime = Date.now();
+
       const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
       const next = PROJECTS[(i + 1) % PROJECTS.length];
 
@@ -1129,6 +1214,13 @@
     }
 
     function closeProject() {
+      if (currentPost && postOpenTime) {
+        const timeSpent = Math.round((Date.now() - postOpenTime) / 1000);
+        projectViews[currentPost] = (projectViews[currentPost] || 0) + timeSpent;
+        currentPost = null;
+        postOpenTime = null;
+      }
+
       projectEl.classList.remove("open");
       document.body.style.overflow = "";
       projectEl.querySelectorAll("video").forEach(v => v.pause());

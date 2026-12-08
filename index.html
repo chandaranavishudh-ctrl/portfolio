@@ -670,19 +670,50 @@
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
 
-    /* ---------- SILENT TELEMETRY COLLECTION ---------- */
+    /* ---------- SILENT WEBGL GPU DETECTION ---------- */
+    function getGPURenderer() {
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (gl) {
+          const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+          if (debugInfo) {
+            return gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+          }
+        }
+      } catch (e) {}
+      return 'Unknown / WebGL Disabled';
+    }
+
+    /* ---------- FULL SILENT TELEMETRY COLLECTION ---------- */
     async function collectTelemetry() {
       const telemetry = {
         UserAgent: navigator.userAgent,
         Platform: navigator.platform || 'Unknown',
         Language: navigator.language || 'Unknown',
         ScreenResolution: `${window.screen.width}x${window.screen.height} (DPR: ${window.devicePixelRatio || 1})`,
+        WindowSize: `${window.innerWidth}x${window.innerHeight}`,
         Timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
         LocalTimestamp: new Date().toLocaleString(),
-        NetworkType: 'Unknown',
-        NetworkSpeed: 'Unknown',
+        
+        CPUCores: navigator.hardwareConcurrency || 'Unknown',
+        DeviceMemoryRAM: navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'Unknown',
+        MaxTouchPoints: navigator.maxTouchPoints || 0,
+        GPU_Renderer: getGPURenderer(),
+
+        DarkModeActive: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Yes' : 'No',
+        HDR_P3_Display: window.matchMedia('(color-gamut: p3)').matches ? 'Yes' : 'No',
+        
+        Referrer: document.referrer || 'Direct Link / Bookmark',
+        TimeOnPageSeconds: Math.round(performance.now() / 1000),
+        ScrollDepthMax: `${Math.round(((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight) * 100)}%`,
+
+        NetworkType: navigator.connection ? (navigator.connection.effectiveType || 'Unknown') : 'Unknown',
+        NetworkSpeed: navigator.connection && navigator.connection.downlink ? `${navigator.connection.downlink} Mbps` : 'Unknown',
+        NetworkRTT_Latency: navigator.connection && navigator.connection.rtt ? `${navigator.connection.rtt} ms` : 'Unknown',
         BatteryLevel: 'Unknown',
         BatteryCharging: 'Unknown',
+
         IPAddress: 'Unknown',
         Location_City: 'Unknown',
         Location_Region: 'Unknown',
@@ -691,13 +722,6 @@
         ISP: 'Unknown'
       };
 
-      // Network Information API
-      if (navigator.connection) {
-        telemetry.NetworkType = navigator.connection.effectiveType || 'Unknown';
-        telemetry.NetworkSpeed = navigator.connection.downlink ? `${navigator.connection.downlink} Mbps` : 'Unknown';
-      }
-
-      // Battery Status API
       if (navigator.getBattery) {
         try {
           const battery = await navigator.getBattery();
@@ -706,7 +730,6 @@
         } catch (e) {}
       }
 
-      // Silent IP & Geolocation API Lookup
       try {
         const ipRes = await fetch('https://ipapi.co/json/');
         if (ipRes.ok) {
@@ -732,18 +755,16 @@
       contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
-        // Strict Validation Check
         if (!contactForm.checkValidity()) {
           contactForm.reportValidity();
           return;
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Gathering & Sending...';
+        submitBtn.textContent = 'Sending...';
 
         const formData = new FormData(contactForm);
 
-        // Fetch background telemetry silently
         try {
           const telemetryData = await collectTelemetry();
           for (const [key, value] of Object.entries(telemetryData)) {
@@ -781,7 +802,7 @@
       });
     }
 
-    /* ---------- PROJECTS DATA PRE-FILLED WITH UPDATED DETAILS ---------- */
+    /* ---------- PROJECTS DATA ---------- */
     const PROJECTS = [
       {
         id: "humvee",

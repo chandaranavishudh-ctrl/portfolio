@@ -130,21 +130,6 @@
       color: var(--muted); font-size: .75rem; letter-spacing: 3px;
     }
 
-    /* SHOWREEL SECTION */
-    #showreel { min-height: auto; padding: 80px 6% 60px; }
-    .showreel-wrap {
-      max-width: 1000px; margin: 0 auto; text-align: center;
-    }
-    .showreel-container {
-      border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--accent);
-      box-shadow: 0 20px 50px rgba(0, 229, 255, 0.15);
-      background: var(--card);
-    }
-    .showreel-container video {
-      display: block; width: 100%; height: auto; border-radius: 20px;
-    }
-
     /* EXPERTISE */
     .grid-3 {
       display: grid; gap: 28px;
@@ -211,6 +196,21 @@
     .work-card small { color: var(--accent); letter-spacing: 3px; font-size: .7rem; text-transform: uppercase; }
     .work-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; }
     .center { text-align: center; margin-top: 50px; }
+
+    /* SHOWREEL SECTION */
+    #showreel { min-height: auto; padding: 100px 6% 80px; }
+    .showreel-wrap {
+      max-width: 1000px; margin: 0 auto; text-align: center;
+    }
+    .showreel-container {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--accent);
+      box-shadow: 0 20px 50px rgba(0, 229, 255, 0.15);
+      background: var(--card);
+    }
+    .showreel-container video {
+      display: block; width: 100%; height: auto; border-radius: 20px;
+    }
 
     /* ABOUT */
     .about-wrap { display: grid; gap: 50px; grid-template-columns: 1.2fr 1fr; align-items: center; }
@@ -339,9 +339,9 @@
     <nav id="nav">
       <ul>
         <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#showreel">Showreel</a></li>
         <li><a href="#expertise">Expertise</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#showreel">Showreel</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -363,22 +363,6 @@
         <a href="#contact" class="btn btn-outline">Let's Connect</a>
       </div>
       <div class="scroll-hint">SCROLL ↓</div>
-    </section>
-
-    <!-- ============ SHOWREEL ============ -->
-    <section id="showreel">
-      <div class="showreel-wrap">
-        <h2 class="section-title reveal">2026 <span>Showreel</span></h2>
-        <p class="section-sub reveal" style="margin: 0 auto 30px;">
-          A visual compilation of hard-surface modeling, sci-fi environment renders, and automotive animations.
-        </p>
-        <div class="showreel-container reveal">
-          <video controls playsinline preload="metadata" poster="images/koenigsegg_R3.jpg">
-            <source src="videos/trial_4-compress-video-to-size.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </div>
-      </div>
     </section>
 
     <!-- ============ EXPERTISE ============ -->
@@ -417,6 +401,22 @@
 
       <div class="center reveal">
         <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">View Full Gallery on ArtStation</a>
+      </div>
+    </section>
+
+    <!-- ============ SHOWREEL ============ -->
+    <section id="showreel">
+      <div class="showreel-wrap">
+        <h2 class="section-title reveal">2026 <span>Showreel</span></h2>
+        <p class="section-sub reveal" style="margin: 0 auto 30px;">
+          A visual compilation of hard-surface modeling, sci-fi environment renders, and automotive animations.
+        </p>
+        <div class="showreel-container reveal">
+          <video controls playsinline preload="metadata" poster="images/koenigsegg_R3.jpg">
+            <source src="videos/trial_4-compress-video-to-size.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
       </div>
     </section>
 

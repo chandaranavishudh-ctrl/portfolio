@@ -237,12 +237,91 @@
     }
     .skills span:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* CONTACT */
+    /* CONTACT & EMBEDDED FORM */
     #contact { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .contact-container {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      color: var(--text);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(14, 14, 26, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+      background: rgba(14, 14, 26, 0.9);
+    }
+    .form-control::placeholder {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+    .form-status {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      display: none;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(224, 64, 122, 0.15);
+      border: 1px solid #e0407a;
+      color: #e0407a;
+    }
+    .direct-email-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
     .big-mail {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(1rem, 3.6vw, 2.2rem);
-      color: var(--text); text-decoration: none; margin: 20px 0 40px;
-      border-bottom: 2px solid var(--accent); padding-bottom: 6px;
+      font-family: 'Orbitron', sans-serif; font-size: clamp(0.95rem, 3vw, 1.8rem);
+      color: var(--text); text-decoration: none; margin: 10px 0 30px;
+      border-bottom: 2px solid var(--accent); padding-bottom: 4px;
       transition: color .3s; word-break: break-all;
     }
     .big-mail:hover { color: var(--accent); }
@@ -324,6 +403,8 @@
       .about-wrap { grid-template-columns: 1fr; }
       .blk.split, .blk.split.rev { grid-template-columns: 1fr; }
       .blk.split.rev .media { order: 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-container { padding: 26px 20px; }
     }
   </style>
 </head>
@@ -459,8 +540,36 @@
     <section id="contact">
       <h2 class="section-title reveal">Let's <span>Connect</span></h2>
       <p class="section-sub reveal">
-        Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.
+        Interested in collaborating, freelancing, or hiring for a project? Send me a message below or connect directly.
       </p>
+
+      <!-- Embedded Formspree Contact Form -->
+      <div class="contact-container reveal">
+        <form id="contactForm" action="https://formspree.io/f/xbjnqkyv" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-control" placeholder="Project Inquiry / Hiring" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Tell me about your project, timeline, or idea..." required></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <div id="formStatus" class="form-status"></div>
+        </form>
+      </div>
+
+      <p class="direct-email-note reveal">Or reach out via direct email &amp; social channels:</p>
       <a class="big-mail reveal" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a>
       <div class="socials reveal">
         <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
@@ -569,6 +678,48 @@
       });
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
+
+    /* ---------- FORM SUBMISSION (FORMSPREE AJAX) ---------- */
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        
+        const data = new FormData(contactForm);
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          
+          if (response.ok) {
+            formStatus.textContent = "✓ Thank you! Your message has been sent successfully.";
+            formStatus.className = "form-status success";
+            contactForm.reset();
+          } else {
+            const result = await response.json();
+            if (result.errors) {
+              formStatus.textContent = result.errors.map(err => err.message).join(", ");
+            } else {
+              formStatus.textContent = "Oops! There was a problem sending your message. Please try again.";
+            }
+            formStatus.className = "form-status error";
+          }
+        } catch (err) {
+          formStatus.textContent = "Network error. Please try again or send a direct email.";
+          formStatus.className = "form-status error";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      });
+    }
 
     /* ---------- PROJECTS DATA PRE-FILLED WITH UPDATED DETAILS ---------- */
     const PROJECTS = [

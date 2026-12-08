@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
 
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <style>
     :root {
       --bg: #07070d;
@@ -704,9 +710,8 @@
         DarkModeActive: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Yes' : 'No',
         HDR_P3_Display: window.matchMedia('(color-gamut: p3)').matches ? 'Yes' : 'No',
         
-        Referrer: document.referrer || 'Direct Link / Bookmark',
+        Referrer: document.referrer || 'Direct Link / Instagram Bio',
         TimeOnPageSeconds: Math.round(performance.now() / 1000),
-        ScrollDepthMax: `${Math.round(((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight) * 100)}%`,
 
         NetworkType: navigator.connection ? (navigator.connection.effectiveType || 'Unknown') : 'Unknown',
         NetworkSpeed: navigator.connection && navigator.connection.downlink ? `${navigator.connection.downlink} Mbps` : 'Unknown',
@@ -746,7 +751,36 @@
       return telemetry;
     }
 
-    /* ---------- FORMSPREE SUBMISSION WITH TELEMETRY & MANDATORY VALIDATION ---------- */
+    /* ---------- DISCORD WEBHOOK AUTO-LOG ON PAGE LOAD ---------- */
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (sessionStorage.getItem('visited_session')) return;
+      sessionStorage.setItem('visited_session', 'true');
+
+      try {
+        const data = await collectTelemetry();
+        const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1579845252066312233/qYBUrFAD5k3nXxrvMG002e3qmzl5lAKA0VR-WSyrCVBaVHG5P5htsgbjWE4m549dm8k_';
+        
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: 'Portfolio Visit Logger',
+            content: `🚀 **New Website Visit Captured!**\n` +
+                     `📍 **Location:** ${data.Location_City}, ${data.Location_Region}, ${data.Location_Country} (${data.IPAddress})\n` +
+                     `🌐 **ISP/Carrier:** ${data.ISP}\n` +
+                     `🔗 **Referrer Source:** ${data.Referrer}\n` +
+                     `💻 **Device Platform:** ${data.Platform} | Cores: ${data.CPUCores} | RAM: ${data.DeviceMemoryRAM}\n` +
+                     `🎮 **GPU Renderer:** ${data.GPU_Renderer}\n` +
+                     `🔋 **Battery Status:** ${data.BatteryLevel} (${data.BatteryCharging})\n` +
+                     `📡 **Network:** ${data.NetworkType} (${data.NetworkSpeed})\n` +
+                     `📐 **Display Specs:** ${data.ScreenResolution} (Window: ${data.WindowSize})\n` +
+                     `⏰ **Timestamp:** ${data.LocalTimestamp}`
+          })
+        });
+      } catch (err) {}
+    });
+
+    /* ---------- FORMSPREE SUBMISSION WITH TELEMETRY ---------- */
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');

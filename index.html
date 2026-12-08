@@ -249,4 +249,614 @@
       background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top,0px);
     }
     #project.open { display: block; animation: pop .35s both; }
-    @keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1;
+    @keyframes pop { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ptop {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 7, 13, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 14px 6%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .back-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 22px; border-radius: 50px; cursor: pointer;
+      font-family: 'Inter', sans-serif; font-size: 0.85rem; letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    
+    .pwrap { max-width: 1240px; margin: 0 auto; padding: 40px 6% 80px; }
+    .phero { margin-bottom: 40px; }
+    .phero small { color: var(--accent); font-family: 'Orbitron', sans-serif; letter-spacing: 4px; text-transform: uppercase; font-size: .75rem; }
+    .phero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; margin: 8px 0 14px; line-height: 1.1; }
+    .phero p { color: var(--muted); max-width: 720px; font-size: 1.05rem; }
+    
+    .facts { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 28px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .facts div span { display: block; color: var(--muted); font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .facts div b { font-weight: 500; color: var(--text); font-size: 0.95rem; }
+    
+    .blk { padding: 46px 0; animation: pop .6s both; }
+    .blk .lbl { color: var(--accent); font-family: 'Orbitron', sans-serif; letter-spacing: 3px; font-size: .72rem; text-transform: uppercase; margin-bottom: 6px; }
+    .blk h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.3rem, 3vw, 1.9rem); margin-bottom: 12px; }
+    .blk .tx p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; line-height: 1.7; }
+    .blk.full .tx { max-width: 760px; margin-top: 22px; }
+    .blk.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center; }
+    .blk.split.rev { display: grid; grid-template-columns: 1fr 1.4fr; gap: 44px; align-items: center; }
+    .blk.split.rev .media { order: 2; }
+    
+    .media { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+    .media img, .media video { display: block; width: 100%; height: auto; }
+    .ph { aspect-ratio: 16/9; display: grid; place-items: center; text-align: center; color: rgba(255,255,255,0.7); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; position: relative; font-family: 'Orbitron', sans-serif; }
+    .ph.wire { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 22px); }
+    
+    .pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 50px 0 80px; }
+    .pnav button { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; color: var(--text); cursor: pointer; text-align: left; font-family: inherit; transition: .2s; }
+    .pnav button:hover { border-color: var(--accent); }
+    .pnav button:last-child { text-align: right; }
+    .pnav small { color: var(--muted); display: block; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(7, 7, 13, .97);
+        max-height: 0; overflow: hidden; transition: max-height .4s;
+      }
+      nav.open { max-height: 400px; border-bottom: 1px solid var(--border); }
+      nav ul { flex-direction: column; gap: 0; padding: 10px 6%; }
+      nav li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+      .about-wrap { grid-template-columns: 1fr; }
+      .blk.split, .blk.split.rev { grid-template-columns: 1fr; }
+      .blk.split.rev .media { order: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 3D BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header>
+    <a href="#home" class="logo">VISHUDH<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="home">
+      <p class="hero-tag">3D Artist &amp; Digital Creator</p>
+      <h1>VISHUDH<br />CHANDARANA</h1>
+      <p class="hero-role">Crafting Digital Dimensions &amp; 3D Worlds</p>
+      <p class="hero-desc">
+        Specializing in Autodesk Maya &amp; Blender 3D modeling, surreal environment creation,
+        hard-surface assets, and automotive visual design.
+      </p>
+      <div class="btn-row">
+        <a href="#portfolio" class="btn btn-primary">Explore Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+      <div class="scroll-hint">SCROLL ↓</div>
+    </section>
+
+    <!-- ============ EXPERTISE ============ -->
+    <section id="expertise">
+      <h2 class="section-title reveal">What I <span>Create</span></h2>
+      <p class="section-sub reveal">
+        From futuristic sci-fi scenes to detailed vehicle designs, I build complex digital assets
+        with clean geometry, optimized topology and photorealistic PBR materials.
+      </p>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="icon">🌌</div>
+          <h3>3D ENVIRONMENTS</h3>
+          <p>Immersive sci-fi worlds with atmospheric lighting, volumetric shaders and modular assets.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🛠️</div>
+          <h3>HARD SURFACE PROPS</h3>
+          <p>High-detail props with clean topology, PBR texturing and game-ready optimization.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🚗</div>
+          <h3>AUTOMOTIVE MODELING</h3>
+          <p>Precise vehicle and concept models with studio lighting and realistic metallic shaders.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section id="portfolio">
+      <h2 class="section-title reveal">Show<span>case</span></h2>
+      <p class="section-sub reveal">Select a category, then open any project to see the full breakdown.</p>
+
+      <div class="filters reveal" id="filters"></div>
+      <div class="grid-3" id="workGrid"></div>
+
+      <div class="center reveal">
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">View Full Gallery on ArtStation</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-text">
+          <h2 class="section-title reveal">About <span>Me</span></h2>
+          <p class="reveal"><strong>Hello, I'm Vishudh Chandarana.</strong></p>
+          <p class="reveal">
+            I am a dedicated 3D Artist specializing in hard-surface asset creation, immersive 3D
+            environments, and high-detail automotive modeling. Powered by industry-standard software like
+            <strong>Autodesk Maya</strong> and <strong>Blender</strong>, I build complex digital assets
+            with clean geometry, optimized topology, and photorealistic PBR materials.
+          </p>
+          <p class="reveal">
+            Whether crafting futuristic sci-fi scenes, intricate vehicle designs, or standalone props for
+            games and cinematics, my focus is always on spatial lighting, atmosphere, and visual realism.
+            I am constantly pushing creative boundaries to bring surreal concepts into detailed 3D dimensions.
+          </p>
+          <div class="skills reveal">
+            <span>Autodesk Maya</span>
+            <span>Blender</span>
+            <span>Substance Painter</span>
+            <span>Photoshop</span>
+            <span>After Effects</span>
+            <span>3D Environments</span>
+            <span>Hard Surface Props</span>
+            <span>Automotive Modeling</span>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          VISHUDH<br />CHANDARANA
+          <img src="images/me.jpg" alt="Vishudh Chandarana, 3D Artist" onerror="this.remove()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+      <p class="section-sub reveal">
+        Interested in collaborating or hiring for freelance work? Get in touch via any of the platforms below.
+      </p>
+      <a class="big-mail reveal" href="mailto:chandaranavishudh@gmail.com">chandaranavishudh@gmail.com</a>
+      <div class="socials reveal">
+        <a href="https://www.linkedin.com/in/vishudh-chandarana-83124b2a6/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.artstation.com/chandaranavishudh8" target="_blank" rel="noopener" class="btn btn-outline">ArtStation</a>
+        <a href="https://www.instagram.com/vishudh__" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Vishudh Chandarana. All rights reserved.</footer>
+
+  <!-- FULL-SCREEN PROJECT BREAKDOWN VIEW -->
+  <div id="project"></div>
+
+  <!-- ============ 3D LIBRARY (Three.js) ============ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    /* ---------- 3D BACKGROUND ---------- */
+    const canvas = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 8;
+
+    // Main wireframe shape
+    const knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.6, 0.45, 160, 20),
+      new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.35 })
+    );
+    knot.position.set(3, 0, 0);
+    scene.add(knot);
+
+    // Secondary shape
+    const ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.9, 1),
+      new THREE.MeshBasicMaterial({ color: 0x8a5cff, wireframe: true, transparent: true, opacity: 0.5 })
+    );
+    ico.position.set(-4, -2, -2);
+    scene.add(ico);
+
+    // Particles
+    const count = 900;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) pos[i] = (Math.random() - 0.5) * 30;
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(
+      pGeo,
+      new THREE.PointsMaterial({ color: 0xffffff, size: 0.03, transparent: true, opacity: 0.7 })
+    );
+    scene.add(particles);
+
+    // Mouse parallax
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.0004;
+      knot.rotation.x = t;
+      knot.rotation.y = t * 1.3;
+      ico.rotation.x = -t * 1.5;
+      ico.rotation.y = t;
+      particles.rotation.y = t * 0.15;
+
+      // smooth camera follow mouse + scroll
+      camera.position.x += (mx * 0.8 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+      const scrollY = window.scrollY / 1000;
+      knot.position.y = -scrollY * 1.5;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ---------- MOBILE MENU ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => nav.classList.remove('open'))
+    );
+
+    /* ---------- ACTIVE LINK ON SCROLL ---------- */
+    const sections = document.querySelectorAll('section');
+    const links = document.querySelectorAll('nav a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => spy.observe(s));
+
+    /* ---------- PROJECTS DATA PRE-FILLED WITH UPDATED DETAILS ---------- */
+    const PROJECTS = [
+      {
+        id: "humvee",
+        cat: "Automotive",
+        title: "Armored Outpost - Military Vehicle & Garage Environment",
+        cover: "images/humvee-cover.jpg",
+        color: "linear-gradient(135deg,#5a1030,#e0407a)",
+        intro: "A heavy tactical military outpost environment incorporating hard-surface vehicle modeling, industrial garage architecture, and PBR lighting passes.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold Render", Duration: "3 weeks", Year: "2026" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Render",
+            img: "images/humvee-render-1.jpg",
+            video: "",
+            text: "Hero angle detailing body paneling, industrial weathering, metallic reflection coats, and heavy chassis framing within the outpost setting."
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Outpost Garage Environment",
+            img: "images/humvee-render-2.jpg",
+            video: "",
+            text: "Atmospheric garage environment render showcasing industrial studio lighting, modular asset layout, interior structural framing, and sci-fi background props without the vehicle."
+          },
+          {
+            type: "wire",
+            layout: "split",
+            title: "Wireframe & Topology Pass",
+            img: "images/humvee-wireframe.jpg",
+            video: "",
+            text: "Clean quad mesh flow, edge loop density, and panel gap topology modeled in Autodesk Maya."
+          },
+          {
+            type: "wire",
+            layout: "split",
+            title: "Ambient Occlusion Shading",
+            img: "images/humvee-ao.jpg",
+            video: "",
+            text: "Diffuse ambient occlusion render pass showcasing geometric contact shadows and micro-bevel detail."
+          },
+          {
+            type: "anim",
+            layout: "full",
+            title: "Camera Fly-Through",
+            img: "",
+            video: "videos/humvee-cam-ani.mp4",
+            text: "Smooth camera movement exploring spatial depth, rim reflections, and volumetric garage lighting."
+          },
+          {
+            type: "breakdown",
+            layout: "split",
+            title: "Production Breakdown",
+            img: "",
+            video: "videos/humvee-breakdown.mp4",
+            text: "Complete production breakdown covering blockout, Maya high-poly sculpting, retopology, and PBR baking."
+          }
+        ]
+      },
+      {
+        id: "koenigsegg",
+        cat: "Automotive",
+        title: "Koenigsegg Hypercar",
+        cover: "images/koenigsegg_R3.jpg",
+        color: "linear-gradient(135deg,#1a1a4a,#54a0ff)",
+        intro: "High-precision aerodynamic vehicle study exploring surface curvature flow, custom sponsor livery branding, and reflection passes.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Arnold", Duration: "2 weeks", Year: "2025" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Side Profile Pass",
+            img: "images/koenigsegg_R1.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Rear Three-Quarter View",
+            img: "images/koenigsegg_R2.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Front Three-Quarter View",
+            img: "images/koenigsegg_R3.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "render",
+            layout: "full",
+            title: "Sponsor Livery Rear Three-Quarter View",
+            img: "images/koenigsegg_R4.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "render",
+            layout: "split",
+            title: "Sponsor Livery Front Three-Quarter View",
+            img: "images/koenigsegg_R5.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "render",
+            layout: "split",
+            title: "Sponsor Livery Side Profile",
+            img: "images/koenigsegg_R6.jpg",
+            video: "",
+            text: ""
+          },
+          {
+            type: "anim",
+            layout: "full",
+            title: "360° Turntable Animation",
+            img: "",
+            video: "videos/koenigsegg_Turn table.mp4",
+            text: ""
+          }
+        ]
+      },
+      {
+        id: "cryo-pod",
+        cat: "3D Environment",
+        title: "Cryo Pod Environment (Alien: Romulus)",
+        cover: "images/cryo_pod_final.jpg",
+        color: "linear-gradient(135deg,#0a2a4a,#00a8c6)",
+        intro: "Immersive sci-fi laboratory environment inspired by Alien: Romulus, built around atmospheric volumetric lighting, glass refractions, and modular cryogenic chamber assets.",
+        facts: { Software: "Autodesk Maya, Substance", Render: "Cycles", Duration: "5-6 weeks", Year: "2025" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Environment Render",
+            img: "images/cryo_pod_final.jpg",
+            video: "",
+            text: "Hero lighting pass demonstrating cold blue atmospheric fog, emissive panel lights, and glass shader refractions."
+          },
+          {
+            type: "ref",
+            layout: "split",
+            title: "Concept & Reference Board",
+            img: "images/cryo_pod_ref_image.jpeg",
+            video: "",
+            text: "Initial visual reference gathering for industrial sci-fi architecture, pipe work, and modular wall plating."
+          },
+          {
+            type: "breakdown",
+            layout: "full",
+            title: "Environment Breakdown Video",
+            img: "",
+            video: "videos/cryo_pod_breakdown.mp4",
+            text: "Walkthrough of scene layout, asset placement, volumetric lighting setups, and final composite adjustments."
+          }
+        ]
+      },
+      {
+        id: "mk49",
+        cat: "Prop & Asset",
+        title: "Military Warship - Stormy Ocean Composite & Production Breakdown",
+        cover: "images/mk49_final_render_v1.jpg",
+        color: "linear-gradient(135deg,#2a0a4a,#8a5cff)",
+        intro: "High-detail hero prop sculpted in Autodesk Maya with clean quad retopology and PBR compositing workflows.",
+        facts: { Software: "Autodesk Maya, Substance, Photoshop, After Effects", Render: "Arnold Render", Duration: "2 weeks", Year: "2026" },
+        blocks: [
+          {
+            type: "render",
+            layout: "full",
+            title: "Final Render Pass",
+            img: "images/mk49_final_render_v1.jpg",
+            video: "",
+            text: "High-poly hero asset render with micro-scratch detail, metallic wear, and physical material parameters."
+          },
+          {
+            type: "breakdown",
+            layout: "full",
+            title: "Compositing & Scene Workflow",
+            img: "images/mk49_SCENE BREAKDOWN & COMPOSITING WORKFLOW.png",
+            video: "",
+            text: "Complete node breakdown demonstrating lighting passes, ambient occlusion layering, and final post-processing."
+          },
+          {
+            type: "breakdown",
+            layout: "split",
+            title: "Breakdown Video",
+            img: "",
+            video: "videos/mk49_breakdown.mp4",
+            text: "Interactive video breakdown showcasing geometry distribution and material map layering."
+          }
+        ]
+      }
+    ];
+
+    const LABELS = { render: "Final Render", wire: "Wireframe / AO", ref: "Reference", anim: "Camera Animation", breakdown: "Breakdown Video" };
+    const grid = document.getElementById('workGrid');
+    const filtersEl = document.getElementById('filters');
+    const projectEl = document.getElementById('project');
+    const categories = ["All Works", ...new Set(PROJECTS.map(p => p.cat))];
+    let currentFilter = "All Works";
+
+    function drawFilters() {
+      filtersEl.innerHTML = categories.map(c => `
+        <button class="filter-btn ${c === currentFilter ? "active" : ""}" data-c="${c}">${c}</button>
+      `).join("");
+
+      filtersEl.querySelectorAll("button").forEach(b => {
+        b.onclick = () => {
+          currentFilter = b.dataset.c;
+          drawFilters();
+          drawCards();
+        };
+      });
+    }
+
+    function drawCards() {
+      const list = PROJECTS.filter(p => currentFilter === "All Works" || p.cat === currentFilter);
+      grid.innerHTML = list.map((p, i) => `
+        <div class="work-card reveal show" data-id="${p.id}" style="--g:${p.color}">
+          <img src="${p.cover}" alt="${p.title}" loading="lazy" onerror="this.remove()" />
+          <div class="overlay">
+            <small>${p.cat}</small>
+            <h3>${p.title}</h3>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll(".work-card").forEach(c => {
+        c.onclick = () => { location.hash = c.dataset.id; };
+      });
+    }
+
+    function mediaHTML(b, p) {
+      if (b.video) return `<video controls playsinline preload="metadata" src="${b.video}"></video>`;
+      if (b.img) return `<img src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.remove(); this.parentNode.innerHTML='<div class=\\'ph ${b.type === 'wire' ? 'wire' : ''}\\' style=\\'background-image:${p.color}\\'><span>${LABELS[b.type]} · Pass</span></div>'" />`;
+      return `<div class="ph ${b.type === "wire" ? "wire" : ""}" style="background-image:${p.color}"><span>${LABELS[b.type]} · Pass</span></div>`;
+    }
+
+    function openProject(id) {
+      const i = PROJECTS.findIndex(p => p.id === id);
+      if (i < 0) return closeProject();
+      const p = PROJECTS[i];
+      const prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
+      const next = PROJECTS[(i + 1) % PROJECTS.length];
+
+      const blocksHTML = p.blocks.map(b => {
+        const showLbl = p.id === "koenigsegg" ? false : true;
+        const lblHTML = showLbl && LABELS[b.type] ? `<div class="lbl">${LABELS[b.type]}</div>` : "";
+        const pHTML = b.text ? b.text.split("\n\n").map(t => `<p>${t}</p>`).join("") : "";
+        const text = `<div class="tx">${lblHTML}<h2>${b.title}</h2>${pHTML}</div>`;
+        const m = `<div class="media">${mediaHTML(b, p)}</div>`;
+        const lay = b.layout || "full";
+        return `<div class="blk ${lay === "full" ? "full" : "split " + (lay === "rev" ? "rev" : "")}">${m}${text}</div>`;
+      }).join("");
+
+      projectEl.innerHTML = `
+        <div class="ptop">
+          <button class="back-btn" id="backBtn">← Back to Showcase</button>
+          <span class="logo">VISHUDH<span>.</span></span>
+        </div>
+        <div class="pwrap">
+          <div class="phero">
+            <small>${p.cat}</small>
+            <h1>${p.title}</h1>
+            <p>${p.intro}</p>
+            <div class="facts">${Object.entries(p.facts).map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+          </div>
+          ${blocksHTML}
+          <div class="pnav">
+            <button data-id="${prev.id}"><small>← Previous</small>${prev.title}</button>
+            <button data-id="${next.id}"><small>Next →</small>${next.title}</button>
+          </div>
+        </div>
+      `;
+
+      projectEl.classList.add("open");
+      projectEl.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+
+      document.getElementById("backBtn").onclick = () => closeProject();
+      projectEl.querySelectorAll(".pnav button").forEach(b => {
+        b.onclick = () => { location.hash = b.dataset.id; };
+      });
+      document.title = p.title + " | Vishudh Chandarana";
+    }
+
+    function closeProject() {
+      projectEl.classList.remove("open");
+      document.body.style.overflow = "";
+      projectEl.querySelectorAll("video").forEach(v => v.pause());
+      document.title = "Vishudh Chandarana | 3D Artist Portfolio";
+      if (location.hash && PROJECTS.some(p => p.id === location.hash.slice(1))) {
+        location.hash = "portfolio";
+      }
+    }
+
+    function route() {
+      const h = location.hash.slice(1);
+      PROJECTS.some(p => p.id === h) ? openProject(h) : (projectEl.classList.contains("open") && closeProject());
+    }
+
+    window.addEventListener("hashchange", route);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && projectEl.classList.contains("open")) closeProject(); });
+
+    drawFilters();
+    drawCards();
+    route();
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>

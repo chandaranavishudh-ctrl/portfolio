@@ -268,6 +268,9 @@
       font-weight: 600;
       text-transform: uppercase;
     }
+    .form-group label span.req {
+      color: var(--accent);
+    }
     .form-control {
       width: 100%;
       padding: 14px 18px;
@@ -292,6 +295,26 @@
     textarea.form-control {
       resize: vertical;
       min-height: 130px;
+    }
+    .form-status {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      display: none;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(224, 64, 122, 0.15);
+      border: 1px solid #e0407a;
+      color: #e0407a;
     }
     .direct-email-note {
       color: var(--muted);
@@ -523,33 +546,35 @@
         Interested in collaborating, freelancing, or hiring for a project? Send me a message below or connect directly.
       </p>
 
-      <!-- Direct FormSubmit Native Form -->
+      <!-- FORMSPREE CONTACT FORM -->
       <div class="contact-container reveal">
-        <form action="https://formsubmit.co/chandaranavishudh@gmail.com" method="POST">
-          <!-- FormSubmit Configuration Settings -->
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://portfolio-guv4.vercel.app/#contact">
-
+        <form id="contactForm" action="https://formspree.io/f/xaejnaoz" method="POST">
           <div class="form-row">
             <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="Name" class="form-control" placeholder="Your Name" required />
+              <label for="name">Name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required />
             </div>
             <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="Email" class="form-control" placeholder="your.email@example.com" required />
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone (Optional)</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject <span class="req">*</span></label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="Project Inquiry / Hiring" required />
             </div>
           </div>
           <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="_subject" class="form-control" placeholder="Project Inquiry / Hiring" required />
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" class="form-control" placeholder="Tell me about your project, timeline, or idea..." required></textarea>
           </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="Message" class="form-control" placeholder="Tell me about your project, timeline, or idea..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <div id="formStatus" class="form-status"></div>
         </form>
       </div>
 
@@ -662,6 +687,55 @@
       });
     }, { threshold: 0.4 });
     sections.forEach(s => spy.observe(s));
+
+    /* ---------- FORMSPREE AJAX SUBMISSION WITH STRICT VALIDATION ---------- */
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Block submit if required inputs are empty
+        if (!contactForm.checkValidity()) {
+          contactForm.reportValidity();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        
+        const data = new FormData(contactForm);
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          });
+          
+          if (response.ok) {
+            formStatus.textContent = "✓ Thank you! Your message has been sent successfully.";
+            formStatus.className = "form-status success";
+            contactForm.reset();
+          } else {
+            const result = await response.json();
+            if (result.errors) {
+              formStatus.textContent = result.errors.map(err => err.message).join(", ");
+            } else {
+              formStatus.textContent = "Oops! There was a problem sending your message.";
+            }
+            formStatus.className = "form-status error";
+          }
+        } catch (err) {
+          formStatus.textContent = "Network error. Please try again or send a direct email.";
+          formStatus.className = "form-status error";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      });
+    }
 
     /* ---------- PROJECTS DATA PRE-FILLED WITH UPDATED DETAILS ---------- */
     const PROJECTS = [
